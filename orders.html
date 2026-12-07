@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>إدارة الطلبات | الطازج</title>
+
+  <link rel="stylesheet" href="orders.css">
+</head>
+<body>
+
+  <header class="top">
+    <div class="brand">
+      <img src="logo.png" alt="الطازج">
+      <b>إدارة طلبات الطازج</b>
+    </div>
+
+    <div class="actions">
+      <a class="btn alt" href="admin.html">لوحة المنتجات</a>
+      <button class="btn alt hidden" id="refreshBtn">تحديث الطلبات</button>
+      <button class="btn alt hidden" id="logoutBtn">تسجيل الخروج</button>
+    </div>
+  </header>
+
+  <section id="login">
+    <h2>دخول المدير</h2>
+    <p class="sub">تسجيل الدخول بحساب المدير</p>
+
+    <form id="loginForm">
+      <label class="field">البريد الإلكتروني
+        <input id="email" type="email" required dir="ltr">
+      </label>
+
+      <label class="field">كلمة المرور
+        <input id="password" type="password" required dir="ltr">
+      </label>
+
+      <button class="btn" id="loginBtn" type="submit">تسجيل الدخول</button>
+    </form>
+
+    <p id="loginMsg"></p>
+  </section>
+
+  <main id="dashboard" class="hidden">
+    <h1>طلبات فرع اليرموك</h1>
+    <p class="sub">متابعة وإدارة طلبات الزبائن</p>
+
+    <section class="stats">
+      <div class="stat"><small>كل الطلبات</small><strong id="sAll">0</strong></div>
+      <div class="stat"><small>جديدة</small><strong id="sNew">0</strong></div>
+      <div class="stat"><small>قيد التجهيز</small><strong id="sPreparing">0</strong></div>
+      <div class="stat"><small>جاهزة / توصيل</small><strong id="sReady">0</strong></div>
+      <div class="stat"><small>مكتملة</small><strong id="sDone">0</strong></div>
+    </section>
+
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="ابحث برقم الطلب أو اسم الزبون أو الهاتف">
+
+      <select id="statusFilter">
+        <option value="">كل الحالات</option>
+        <option value="new">جديد</option>
+        <option value="accepted">مقبول</option>
+        <option value="preparing">قيد التحضير</option>
+        <option value="ready">جاهز</option>
+        <option value="out_for_delivery">خرج للتوصيل</option>
+        <option value="delivered">تم التسليم</option>
+        <option value="rejected">مرفوض</option>
+        <option value="cancelled">ملغي</option>
+      </select>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="current">الطلبات الحالية</button>
+      <button class="tab" data-tab="finished">الطلبات المنتهية</button>
+      <button class="tab" data-tab="all">كل الطلبات</button>
+    </div>
+
+    <div id="loading" class="hidden">جارٍ تحميل الطلبات...</div>
+    <div id="ordersList"></div>
+    <p id="pageMsg"></p>
+  </main>
+
+  <div id="toast"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+  <script src="supabase-config.js"></script>
+  <script src="orders.js"></script>
+
+</body>
+</html>
