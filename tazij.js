@@ -1002,7 +1002,7 @@
 
     if (image) {
       return '<img class="th" src="' + esc(image) +
-        '" alt="" loading="lazy" data-c="' + esc(category.name) + '">';
+        '" alt="" loading="lazy" decoding="async" data-c="' + esc(category.name) + '">';
     }
 
     return '<i class="th">' +
@@ -1124,37 +1124,70 @@
     }
   }
 
+  // كاش محلي لقائمة الطعام لمدة 60 ثانية لتقليل قراءات Supabase.
+  var MENU_CACHE_KEY = "tz_menu_cache_v1";
+  var MENU_CACHE_TTL = 60 * 1000;
+
   async function loadMenuFromSupabase() {
-    var categoryResult = await client
-      .from("product_categories")
-      .select("id, name, emoji, sort_order, is_active")
-      .eq("is_active", true)
-      .order("sort_order", { ascending: true });
+    var cachedMenu = loadLocal(MENU_CACHE_KEY, null);
+    var rawCategories = null;
+    var rawProducts = null;
+    var rawSizes = null;
 
-    if (categoryResult.error) throw categoryResult.error;
+    if (
+      cachedMenu &&
+      Number(cachedMenu.expiresAt) > Date.now() &&
+      Array.isArray(cachedMenu.categories) &&
+      Array.isArray(cachedMenu.products) &&
+      Array.isArray(cachedMenu.sizes)
+    ) {
+      rawCategories = cachedMenu.categories;
+      rawProducts = cachedMenu.products;
+      rawSizes = cachedMenu.sizes;
+    } else {
+      var categoryResult = await client
+        .from("product_categories")
+        .select("id, name, emoji, sort_order, is_active")
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true });
 
-    var productResult = await client
-      .from("products")
-      .select("id, category_id, name, size, description, price, image_url, is_available, sort_order")
-      .eq("is_available", true)
-      .order("sort_order", { ascending: true });
+      if (categoryResult.error) throw categoryResult.error;
 
-    if (productResult.error) throw productResult.error;
+      var productResult = await client
+        .from("products")
+        .select("id, category_id, name, size, description, price, image_url, is_available, sort_order")
+        .eq("is_available", true)
+        .order("sort_order", { ascending: true });
 
-    var sizeResult = await client
-      .from("product_sizes")
-      .select("id, product_id, name, price, is_available, sort_order")
-      .eq("is_available", true)
-      .order("sort_order", { ascending: true });
+      if (productResult.error) throw productResult.error;
 
-    if (sizeResult.error) throw sizeResult.error;
+      var sizeResult = await client
+        .from("product_sizes")
+        .select("id, product_id, name, price, is_available, sort_order")
+        .eq("is_available", true)
+        .order("sort_order", { ascending: true });
 
-    categories = categoryResult.data || [];
-    products = productResult.data || [];
+      if (sizeResult.error) throw sizeResult.error;
+
+      rawCategories = categoryResult.data || [];
+      rawProducts = productResult.data || [];
+      rawSizes = sizeResult.data || [];
+
+      storeLocal(MENU_CACHE_KEY, {
+        savedAt: Date.now(),
+        expiresAt: Date.now() + MENU_CACHE_TTL,
+        categories: rawCategories,
+        products: rawProducts,
+        sizes: rawSizes
+      });
+    }
+
+    categories = rawCategories;
+    products = rawProducts;
 
     var sizesByProduct = {};
 
-    (sizeResult.data || []).forEach(function (size) {
+    (rawSizes || []).forEach(function (size) {
       size.price = Number(size.price);
 
       if (!sizesByProduct[size.product_id]) {
