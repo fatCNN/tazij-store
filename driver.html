@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#4b1111">
+  <title>طلبات التوصيل | الطازج</title>
+  <link rel="stylesheet" href="driver.css">
+</head>
+<body>
+
+  <header class="header">
+    <div>
+      <h1>الطازج</h1>
+      <p>صفحة المندوب</p>
+    </div>
+    <button id="logoutBtn" class="btn light hidden">خروج</button>
+  </header>
+
+  <main class="container">
+
+    <section id="loginPanel" class="panel login">
+      <h2>دخول المندوب</h2>
+      <form id="loginForm">
+        <label for="email">البريد الإلكتروني</label>
+        <input id="email" type="email" required autocomplete="username">
+
+        <label for="password">كلمة المرور</label>
+        <input id="password" type="password" required autocomplete="current-password">
+
+        <button class="btn primary" type="submit">دخول</button>
+      </form>
+      <p id="loginMessage" class="message"></p>
+    </section>
+
+    <section id="driverPanel" class="hidden">
+
+      <section class="panel welcome">
+        <div>
+          <h2 id="driverName">أهلاً بك</h2>
+          <p id="driverInfo">طلبات التوصيل الخاصة بك</p>
+        </div>
+        <span id="locationStatus" class="location-status">الموقع متوقف</span>
+      </section>
+
+      <section class="panel location-panel">
+        <h2>مشاركة موقعي</h2>
+        <p>
+          فعّلي مشاركة الموقع حتى تتمكن الإدارة من متابعة موقعك أثناء التوصيل.
+          يحتاج المتصفح إلى السماح بالوصول للموقع.
+        </p>
+        <div class="location-actions">
+          <button id="startLocationBtn" class="btn primary">
+            تشغيل مشاركة الموقع
+          </button>
+          <button id="stopLocationBtn" class="btn light" disabled>
+            إيقاف المشاركة
+          </button>
+        </div>
+        <p id="locationMessage" class="message"></p>
+      </section>
+
+      <section class="panel">
+        <div class="heading">
+          <h2>طلباتي</h2>
+          <button id="refreshBtn" class="btn light">تحديث</button>
+        </div>
+        <div id="ordersList" class="orders-list">
+          <div class="empty">جاري تحميل الطلبات...</div>
+        </div>
+      </section>
+
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="../supabase-config.js"></script>
+  <script src="driver.js"></script>
+</body>
+</html>

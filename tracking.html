@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="theme-color" content="#4b1111">
+  <title>متابعة المندوبين | الطازج</title>
+
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+  <link rel="stylesheet" href="tracking.css">
+</head>
+<body>
+
+  <header class="topbar">
+    <div>
+      <h1>الطازج</h1>
+      <p>إدارة ومتابعة المندوبين</p>
+    </div>
+    <button id="logoutBtn" class="btn light hidden" type="button">
+      تسجيل الخروج
+    </button>
+  </header>
+
+  <main class="container">
+
+    <!-- تسجيل دخول الإدارة -->
+    <section id="loginPanel" class="panel login-panel">
+      <h2>دخول الإدارة</h2>
+
+      <form id="loginForm">
+        <label for="email">البريد الإلكتروني</label>
+        <input
+          id="email"
+          type="email"
+          required
+          autocomplete="username"
+        >
+
+        <label for="password">كلمة المرور</label>
+        <input
+          id="password"
+          type="password"
+          required
+          autocomplete="current-password"
+        >
+
+        <button class="btn primary" type="submit">
+          تسجيل الدخول
+        </button>
+
+        <p id="loginMessage" class="message"></p>
+      </form>
+    </section>
+
+    <!-- لوحة المتابعة -->
+    <section id="dashboard" class="hidden">
+
+      <div class="stats">
+        <div class="stat-card">
+          <span>المندوبون</span>
+          <strong id="driversCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>طلبات التوصيل</span>
+          <strong id="ordersCount">0</strong>
+        </div>
+
+        <div class="stat-card">
+          <span>طلبات قيد التوصيل</span>
+          <strong id="activeCount">0</strong>
+        </div>
+      </div>
+
+      <!-- خريطة المندوبين -->
+      <section class="panel">
+        <div class="section-heading">
+          <h2>خريطة المندوبين</h2>
+          <button id="refreshBtn" class="btn light" type="button">
+            تحديث
+          </button>
+        </div>
+
+        <div id="map"></div>
+
+        <p class="hint">
+          تظهر مواقع المندوبين بعد تسجيل دخولهم وتشغيل مشاركة الموقع.
+        </p>
+      </section>
+
+      <!-- إضافة مندوب: تظهر لمالك السيرفر فقط -->
+      <section id="driverManagementPanel" class="panel hidden">
+        <h2>إضافة مندوب جديد</h2>
+
+        <p class="hint">
+          أدخلي بيانات المندوب لإنشاء حسابه وربطه تلقائياً بنظام المتابعة.
+          هذه الصلاحية متاحة لمالك السيرفر فقط.
+        </p>
+
+        <form id="driverForm" class="form-grid">
+
+          <div>
+            <label for="driverName">اسم المندوب</label>
+            <input
+              id="driverName"
+              type="text"
+              required
+              placeholder="اسم المندوب"
+            >
+          </div>
+
+          <div>
+            <label for="driverPhone">رقم الهاتف</label>
+            <input
+              id="driverPhone"
+              type="tel"
+              required
+              placeholder="رقم الهاتف"
+            >
+          </div>
+
+          <div>
+            <label for="driverVehicle">نوع المركبة</label>
+            <input
+              id="driverVehicle"
+              type="text"
+              placeholder="دراجة أو سيارة"
+            >
+          </div>
+
+          <div>
+            <label for="driverEmail">البريد الإلكتروني للمندوب</label>
+            <input
+              id="driverEmail"
+              type="email"
+              required
+              autocomplete="off"
+              placeholder="driver@example.com"
+            >
+          </div>
+
+          <div>
+            <label for="driverPassword">كلمة مرور المندوب</label>
+            <input
+              id="driverPassword"
+              type="password"
+              required
+              minlength="8"
+              autocomplete="new-password"
+              placeholder="8 أحرف أو أكثر"
+            >
+          </div>
+
+          <button
+            class="btn primary"
+            id="addDriverBtn"
+            type="submit"
+          >
+            إضافة المندوب وإنشاء حسابه
+          </button>
+
+        </form>
+
+        <p id="driverMessage" class="message"></p>
+      </section>
+
+      <!-- قائمة المندوبين -->
+      <section class="panel">
+        <h2>المندوبون</h2>
+        <div id="driversList" class="drivers-list"></div>
+      </section>
+
+      <!-- طلبات التوصيل -->
+      <section class="panel">
+        <h2>طلبات التوصيل</h2>
+        <div id="ordersList" class="orders-list"></div>
+      </section>
+
+    </section>
+
+    <p id="pageMessage" class="message"></p>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase-config.js"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="tracking.js"></script>
+
+</body>
+</html>

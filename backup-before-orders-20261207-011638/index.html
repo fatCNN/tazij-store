@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>الطازج للحوم والتجهيزات الغذائية</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="tazij.css">
+</head>
+<body>
+<nav>
+<a class="brand" href="#hero"><img src="logo.png" alt="شعار الطازج"><b>الطازج</b></a>
+<ul><li id="nof" hidden><a href="#offers">العروض</a></li><li><a href="#menu">القائمة</a></li><li><a href="#about">من نحن</a></li><li><a href="#branches">الفروع</a></li><li><a href="#hours">ساعات العمل</a></li></ul>
+<button class="cartb" id="accBtn" type="button" aria-label="حسابي">👤 <span>حسابي</span></button>
+<button class="cartb" id="cartBtn" type="button" aria-label="فتح السلة">🛒 <span>السلة</span> <span id="cnt">0</span></button>
+<a class="btn" href="#branches">اتصل بنا</a>
+</nav>
+
+<header class="hero" id="hero">
+<video class="bgv" autoplay muted loop playsinline preload="auto" poster="poster.jpg" aria-hidden="true"><source src="videos/bg.mp4" type="video/mp4"></video>
+<div class="shade"></div>
+<div class="hc"><h1>الطازج</h1><p class="tag">حيث يلتقي عشاق اللحم.</p><p class="sub">لحوم وتجهيزات غذائية بأعلى جودة، في 4 فروع.</p><div class="hb"><a class="btn fill" href="#menu">تصفح القائمة</a><a class="btn" href="#branches">فروعنا</a></div></div>
+<button class="pz" id="pz" type="button" aria-label="إيقاف الفيديو">❚❚</button>
+</header>
+
+<section class="offers" id="offers" hidden>
+<h2 class="fade">عروضنا</h2>
+<div class="cards" id="ofc"></div>
+</section>
+
+<section class="menu" id="menu">
+<h2 class="fade">القائمة</h2>
+<input class="q" id="q" type="search" placeholder="ابحث عن صنف، مثال: كباب أو كبدة" aria-label="بحث في القائمة" autocomplete="off">
+<p class="mnote" id="mnote" hidden></p>
+<div class="tabs" id="tabs"></div>
+<div class="list" id="list"></div>
+</section>
+
+<section class="about" id="about">
+<div class="two">
+<h2 class="fade">من نحن</h2>
+<div class="fade"><p>الطازج للحوم والتجهيزات الغذائية. شعارنا: حيث يلتقي عشاق اللحم.</p><p>عندنا الدجاج والكبة ولحم الغنم ولحم العجل والمشاوي الجاهزة، وكل صنف له سعر واضح تشوفه قبل لا تطلب. تقدر تزورنا بأحد فروعنا الأربعة أو تطلب من الموقع وتستلم من الفرع أو بالتوصيل.</p><div class="facts" id="fct"></div></div>
+</div>
+</section>
+
+<section class="reviews" id="reviews" hidden>
+<h2 class="fade">آراء الزبائن</h2>
+<div class="cards" id="rvc"></div>
+</section>
+
+<section class="branches" id="branches">
+<h2 class="fade">فروعنا</h2>
+<div class="cards" id="cards"></div>
+</section>
+
+<section class="hours" id="hours">
+<h2 class="fade">ساعات العمل</h2>
+<p class="big fade">8 صباحاً – 11 مساءً</p>
+</section>
+
+<footer><span class="d" style="font-size:1.6rem">الطازج للحوم والتجهيزات الغذائية</span><img src="logo.png" alt=""><span>Tazij – Where meat lovers meet</span></footer>
+<div class="ov" id="ov" hidden>
+<div class="mod" role="dialog" aria-modal="true" aria-labelledby="mt">
+<div class="mh"><div><h3 id="mt">سلة مشترياتك 🛒</h3><small>الطازج للحوم والتجهيزات الغذائية</small></div><button class="x" id="cx" type="button" aria-label="إغلاق">×</button></div>
+<div class="mb">
+<h4>طلبك الحالي</h4><div id="items"></div><div class="sum" id="sum"></div>
+<div class="sug" id="sugBox"><h4>أضف إلى طلبك</h4><div class="sc" id="sug"></div></div>
+<form class="fm" id="f" novalidate>
+<label>الفرع<select id="br" required><option value="">اختر الفرع</option><option value="9647855550260">الجادرية</option><option value="9647855550270">السيدية</option><option value="9647830990044">اليرموك</option><option value="9647730094700">العطيفية</option></select></label>
+<label>طريقة الاستلام<select id="rc"><option value="d">توصيل</option><option value="p">استلام من الفرع</option></select></label>
+<label>الاسم<input id="nm" autocomplete="name" placeholder="الاسم الكامل" required></label>
+<label>رقم الهاتف<input id="ph" type="tel" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف" required></label>
+<label>العنوان (للتوصيل)<input id="ad" autocomplete="street-address" placeholder="منطقة السكن وأقرب نقطة دالة" required></label>
+<label>رابط الموقع على الخريطة (اختياري)<input id="mp" type="url" placeholder="ألصق رابط موقعك من Google Maps"></label>
+<label>ملاحظات إضافية<textarea id="nt" rows="3" placeholder="أي ملاحظات على الطلب"></textarea></label>
+<label class="ck"><input type="checkbox" id="sv" checked> احفظ بياناتي على هذا الجهاز للطلب القادم</label>
+<p id="err" role="alert"></p>
+<button class="wa" type="submit">إرسال الطلب عبر واتساب</button>
+</form></div>
+<div class="mf"><button class="btn" id="cont" type="button">مواصلة التسوق</button><div><small>الإجمالي</small><b id="tot">0 د.ع</b></div></div>
+</div></div>
+<div class="ov" id="ov2" hidden>
+<div class="mod" role="dialog" aria-modal="true" aria-labelledby="at">
+<div class="mh"><div><h3 id="at">حسابي 👤</h3><small>بياناتك وطلباتك محفوظة على هذا الجهاز فقط</small></div><button class="x" id="ax" type="button" aria-label="إغلاق">×</button></div>
+<div class="mb">
+<h4>بياناتي</h4>
+<form class="fm" id="af">
+<label>الفرع المفضل<select id="ab"></select></label>
+<label>الاسم<input id="an" autocomplete="name" placeholder="الاسم الكامل"></label>
+<label>رقم الهاتف<input id="ap" type="tel" inputmode="tel" autocomplete="tel" placeholder="رقم الهاتف"></label>
+<label>العنوان<input id="aa" autocomplete="street-address" placeholder="منطقة السكن وأقرب نقطة دالة"></label>
+<label>رابط الموقع على الخريطة (اختياري)<input id="am" type="url" placeholder="ألصق رابط موقعك من Google Maps"></label>
+<button class="wa" type="submit" style="background:var(--m2)">حفظ بياناتي</button>
+</form>
+<h4 style="margin-top:24px">طلباتي السابقة</h4><div id="hl"></div>
+</div></div></div>
+<div class="toast" id="toast" role="status"></div>
+<script src="tazij.js"></script>
+</body>
+</html>

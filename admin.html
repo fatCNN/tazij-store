@@ -5,180 +5,1837 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <title>لوحة إدارة الطازج</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lalezar&family=Tajawal:wght@400;500;700;800&display=swap">
+
 <style>
-:root{--m:#6b0f1a;--m2:#4a0a12;--k:#0d0d0d;--w:#fbf7f4;--l:#e4d9d1}
-*{box-sizing:border-box;margin:0}
-body{background:var(--w);color:var(--k);font-family:Tajawal,Tahoma,sans-serif;line-height:1.6}
+:root{
+  --m:#6b0f1a;--m2:#4a0a12;--ink:#171313;
+  --bg:#fbf7f4;--line:#e4d9d1;--muted:#756d69;
+  --green:#187447;--red:#b3261e
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font-family:Tajawal,Tahoma,sans-serif;line-height:1.6
+}
 button,input,select,textarea{font:inherit}
-.top{position:sticky;top:0;z-index:5;background:var(--k);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:12px 4vw}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:42px}.brand b{font-family:Lalezar;font-weight:400;font-size:1.5rem}
-.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.chip{background:#2a2a2a;border-radius:99px;padding:5px 14px;font-size:.9rem}.chip.dirty{background:#d12d3f}
-.b1,.b2{border-radius:99px;padding:9px 20px;font-weight:700;cursor:pointer;border:1.5px solid var(--m)}
-.b1{background:var(--m);color:#fff}.b1:hover:not(:disabled){background:var(--m2)}.b1:disabled{opacity:.4;cursor:not-allowed}
-.b2{background:none;color:inherit;border-color:currentColor}.top .b2{color:#fff}.b2:hover{background:rgba(127,127,127,.2)}
-main{max-width:980px;margin:0 auto;padding:22px 4vw 80px}
-.bar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}
-.bar input,.bar select{padding:11px 16px;border:1.5px solid var(--k);border-radius:99px;background:#fff}.bar input{flex:1;min-width:180px}
-.it{display:flex;align-items:center;gap:14px;padding:12px 14px;background:#fff;border:1px solid var(--l);border-radius:14px;margin-bottom:8px}
-.it.cg{border-color:#d12d3f;box-shadow:inset -4px 0 0 #d12d3f}.it.off{opacity:.55}
-.th{width:54px;height:54px;border-radius:10px;object-fit:cover;background:#f0e4dc;display:grid;place-items:center;font-size:1.5rem;flex:none}
-.nm{flex:1;min-width:0}.nm b{display:block}.nm small{opacity:.65}
-.pr{font-weight:700;color:var(--m);white-space:nowrap}
-.sw{display:flex;align-items:center;gap:6px;font-size:.85rem;white-space:nowrap}.sw input{width:18px;height:18px}
-.edit{border:1.5px solid var(--k);background:none;border-radius:10px;padding:7px 16px;font-weight:700;cursor:pointer}.edit:hover{background:var(--k);color:#fff}
-#msg{margin-top:16px;font-weight:700;min-height:1.6em}#msg.err{color:#b3261e}#msg.ok{color:#1a7a45}
-.ov{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:14px}.ov[hidden]{display:none}
-.mod{width:min(560px,100%);max-height:94vh;overflow:auto;background:var(--w);border-radius:20px;padding:24px}
-.mod h2{font-family:Lalezar;font-weight:400;font-size:1.8rem;margin-bottom:14px}
-.fm{display:grid;gap:12px}.fm label{display:grid;gap:5px;font-weight:700;font-size:.95rem}.fm label small{font-weight:400;opacity:.65}
-.fm input:not([type=checkbox]):not([type=file]),.fm select,.fm textarea{padding:12px 14px;border:1px solid #d9c7bb;border-radius:12px;background:#fff;font-weight:400}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.imgbox{display:flex;align-items:center;gap:14px}.imgbox .th{width:96px;height:96px;font-size:2.2rem}
-.row2{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
-.del{margin-inline-start:auto;border:1.5px solid #b3261e;color:#b3261e;background:none;border-radius:99px;padding:9px 18px;font-weight:700;cursor:pointer}.del.arm{background:#b3261e;color:#fff}
-.hint{font-size:.88rem;opacity:.75;line-height:1.7}
-.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,20px);background:var(--k);color:#fff;padding:10px 22px;border-radius:99px;opacity:0;pointer-events:none;transition:.3s;z-index:30}.toast.on{opacity:1;transform:translate(-50%,0)}
-@media(max-width:640px){.it{flex-wrap:wrap}.two{grid-template-columns:1fr}}
+button{cursor:pointer}
+[hidden]{display:none!important}
+
+.login-page{min-height:100vh;display:grid;place-items:center;padding:20px}
+.login-card{
+  width:min(420px,100%);background:white;border:1px solid var(--line);
+  border-radius:22px;padding:28px;box-shadow:0 12px 40px #0000000d
+}
+.login-brand{text-align:center;margin-bottom:22px}
+.login-brand img{width:74px;height:74px;object-fit:contain}
+.login-brand h1{font:400 2rem Lalezar;color:var(--m);margin:0}
+.login-form,.form{display:grid;gap:13px}
+.login-form label,.form label{display:grid;gap:5px;font-weight:700}
+.login-form input,.form input:not([type=checkbox]):not([type=file]),
+.form select,.form textarea,.toolbar input,.toolbar select{
+  width:100%;padding:11px 13px;border:1px solid #d9c7bb;
+  border-radius:11px;background:#fff;min-width:0
+}
+.login-form input{direction:ltr;text-align:left}
+.btn{
+  border:1px solid var(--m);border-radius:999px;padding:9px 17px;
+  font-weight:800;background:var(--m);color:#fff
+}
+.btn:hover{background:var(--m2)}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.light{background:transparent;color:var(--m)}
+.btn.dark{background:#211d1c;border-color:#211d1c}
+.btn.danger{background:#fff;color:var(--red);border-color:var(--red)}
+.error{color:var(--red);font-weight:700;min-height:1.4em}
+.hint{font-size:.88rem;color:var(--muted)}
+
+header{
+  position:sticky;top:0;z-index:5;background:#171313;color:white;
+  padding:12px 4vw;display:flex;align-items:center;
+  justify-content:space-between;gap:12px;flex-wrap:wrap
+}
+.brand{display:flex;align-items:center;gap:10px}
+.brand img{width:40px;height:40px;object-fit:contain}
+.brand b{font:400 1.5rem Lalezar}
+.head-actions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.head-actions .btn.light{color:white;border-color:#aaa}
+.head-actions a{display:inline-flex;align-items:center;justify-content:center}
+
+.wrap{max-width:1100px;margin:auto;padding:22px 4vw 70px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.tab{
+  border:1px solid var(--line);background:#fff;border-radius:999px;
+  padding:9px 18px;font-weight:800
+}
+.tab.active{background:var(--m);color:#fff;border-color:var(--m)}
+.toolbar{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:16px}
+.toolbar input{flex:1;min-width:180px}
+.toolbar select{width:auto;min-width:160px}
+.panel{
+  background:#fff;border:1px solid var(--line);border-radius:16px;
+  padding:16px;margin-bottom:12px
+}
+.item{
+  display:flex;align-items:center;gap:12px;padding:12px 4px;
+  border-bottom:1px solid #eee
+}
+.item:last-child{border-bottom:0}
+.item.off{opacity:.55}
+.item-main{flex:1;min-width:0}
+.item-main b{display:block}
+.item-main small{color:var(--muted)}
+.price{font-weight:800;color:var(--m);white-space:nowrap}
+.actions{display:flex;gap:7px;align-items:center;flex-wrap:wrap}
+.smallbtn{
+  border:1px solid #aaa;background:white;border-radius:9px;
+  padding:6px 11px;font-weight:700
+}
+.toggle{display:flex;gap:6px;align-items:center;white-space:nowrap;font-size:.9rem}
+.toggle input{width:18px;height:18px}
+
+.modal-bg{
+  position:fixed;inset:0;background:#0009;z-index:10;
+  display:grid;place-items:center;padding:14px
+}
+.modal{
+  background:var(--bg);width:min(650px,100%);max-height:94vh;
+  overflow:auto;border-radius:19px;padding:22px
+}
+.modal h2{font:400 1.8rem Lalezar;margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.form-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+.size-row{
+  display:grid;grid-template-columns:1fr 130px auto;
+  gap:8px;align-items:center;margin:8px 0
+}
+.size-row input{min-width:0}
+.size-row button{
+  border:1px solid var(--red);color:var(--red);background:white;
+  border-radius:9px;padding:8px
+}
+.section-title{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:10px;margin:12px 0 6px
+}
+.status{padding:7px 12px;border-radius:9px;background:#f0e9e5;color:var(--muted);margin-bottom:14px}
+.status.ok{color:var(--green);background:#eaf5ef}
+.status.err{color:var(--red);background:#fff0ef}
+
+.area-form{
+  display:grid;grid-template-columns:1fr 180px 120px auto;
+  gap:9px;align-items:end
+}
+.area-form label{display:grid;gap:5px;font-weight:700}
+.area-form input{
+  width:100%;padding:11px 13px;border:1px solid #d9c7bb;
+  border-radius:11px;background:#fff;min-width:0
+}
+.other-fee-form{
+  display:grid;grid-template-columns:minmax(180px,1fr) auto;
+  gap:12px;align-items:end;max-width:600px
+}
+.other-fee-form label{display:grid;gap:6px;font-weight:700}
+.other-fee-form input{
+  width:100%;padding:11px 13px;border:1px solid #d9c7bb;
+  border-radius:11px;background:#fff
+}
+.fee-info,.reward-type-fields{
+  background:#f8f0eb;border:1px solid var(--line);
+  border-radius:12px;padding:12px;margin-top:12px;color:#51423c
+}
+.role-info{
+  display:inline-block;padding:5px 12px;border-radius:20px;
+  background:#f0e9e5;color:#51423c;font-weight:700;font-size:.9rem
+}
+.reward-details{display:flex;gap:8px;flex-wrap:wrap;margin-top:5px}
+.reward-details span{
+  background:#f5eee9;border-radius:8px;padding:4px 9px;
+  font-size:.86rem;color:#51423c
+}
+.reward-status{font-size:.85rem;font-weight:800;color:var(--green)}
+.reward-status.off{color:var(--red)}
+.reward-note{padding:11px;border-radius:10px;background:#f5eee9;color:#51423c;font-size:.9rem}
+
+/* رفع صور المنتجات */
+.image-upload-box{
+  border:1px dashed #bca69a;background:#fff;
+  border-radius:14px;padding:14px;display:grid;gap:10px
+}
+.image-upload-box input[type=file]{
+  width:100%;padding:10px;border:1px solid var(--line);
+  border-radius:10px;background:#fff
+}
+.image-preview-wrap{
+  display:flex;align-items:center;gap:14px;flex-wrap:wrap
+}
+.image-preview{
+  width:125px;height:125px;object-fit:cover;
+  border-radius:12px;border:1px solid var(--line);background:#f5eee9
+}
+.image-preview.empty{display:none}
+.image-upload-status{font-size:.9rem;color:var(--muted);font-weight:700}
+.image-upload-status.ok{color:var(--green)}
+.image-upload-status.err{color:var(--red)}
+.upload-progress{
+  height:8px;border-radius:20px;background:#eee;overflow:hidden
+}
+.upload-progress-bar{
+  height:100%;width:0;background:var(--green);transition:width .2s
+}
+.image-actions{display:flex;gap:8px;flex-wrap:wrap}
+
+@media(max-width:640px){
+  header{position:static}
+  .item{flex-wrap:wrap}
+  .item-main{min-width:calc(100% - 70px)}
+  .grid2{grid-template-columns:1fr}
+  .size-row{grid-template-columns:1fr 105px auto}
+  .area-form,.other-fee-form{grid-template-columns:1fr}
+  .modal{padding:17px}
+  .head-actions{width:100%}
+  .head-actions a,.head-actions button{flex:1}
+}
 </style>
 </head>
+
 <body>
-<header class="top">
-<div class="brand"><img src="logo.png" alt=""><b>لوحة إدارة الطازج</b></div>
-<div class="acts"><span class="chip" id="st">لا توجد تعديلات</span><a class="b2" href="orders.html" style="text-decoration:none">إدارة الطلبات</a><button class="b2" id="bs" type="button">إعدادات النشر</button><button class="b2" id="bd" type="button">تنزيل menu.js</button><button class="b1" id="bp" type="button" disabled>نشر التعديلات</button></div>
+
+<section class="login-page" id="loginPage">
+  <div class="login-card">
+    <div class="login-brand">
+      <img src="logo.webp" alt="شعار الطازج">
+      <h1>إدارة الطازج</h1>
+      <p>تسجيل دخول المدير</p>
+    </div>
+    <form class="login-form" id="loginForm">
+      <label>البريد الإلكتروني
+        <input id="loginEmail" type="email" autocomplete="username" required placeholder="name@example.com">
+      </label>
+      <label>كلمة المرور
+        <input id="loginPassword" type="password" autocomplete="current-password" required>
+      </label>
+      <button class="btn" id="loginButton">تسجيل الدخول</button>
+      <p class="error" id="loginError" role="alert"></p>
+    </form>
+    <p class="hint" style="text-align:center">هذه الصفحة مخصصة لإدارة المطعم فقط.</p>
+  </div>
+</section>
+
+<div id="adminApp" hidden>
+<header>
+  <div class="brand">
+    <img src="logo.webp" alt="">
+    <b>لوحة إدارة الطازج</b>
+  </div>
+  <div class="head-actions">
+    <a class="btn light" href="orders.html" style="text-decoration:none">إدارة الطلبات</a>
+    <a class="btn light" href="tracking.html" style="text-decoration:none">متابعة المندوبين</a>
+    <button class="btn light" id="logoutButton">تسجيل الخروج</button>
+  </div>
 </header>
-<main>
-<div class="bar"><input id="q" type="search" placeholder="ابحث باسم المنتج أو حجمه" aria-label="بحث"><select id="fc" aria-label="القسم"></select><button class="b1" id="ba" type="button">+ إضافة منتج</button></div>
-<div id="list"></div>
-<p id="msg" role="status"></p>
+
+<main class="wrap">
+  <div id="status" class="status">جارٍ تحميل البيانات...</div>
+  <div id="roleInfo" class="role-info"></div>
+
+  <nav class="tabs" style="margin-top:15px">
+    <button class="tab active" data-tab="products">المنتجات</button>
+    <button class="tab" data-tab="categories">الأقسام</button>
+    <button class="tab" data-tab="deliveryAreas">مناطق التوصيل</button>
+    <button class="tab" data-tab="rewards">مكافآت النقاط</button>
+  </nav>
+
+  <section id="productsTab">
+    <div class="toolbar">
+      <input id="searchProducts" type="search" placeholder="ابحث باسم المنتج أو الوصف">
+      <select id="filterCategory"><option value="">كل الأقسام</option></select>
+      <button class="btn owner-only" id="addProduct" hidden>+ إضافة منتج</button>
+    </div>
+    <div id="productsList" class="panel">جارٍ تحميل المنتجات...</div>
+  </section>
+
+  <section id="categoriesTab" hidden>
+    <div class="toolbar">
+      <button class="btn owner-only" id="addCategory" hidden>+ إضافة قسم</button>
+    </div>
+    <div id="categoriesList" class="panel">جارٍ تحميل الأقسام...</div>
+  </section>
+
+  <section id="deliveryAreasTab" hidden>
+    <div class="panel">
+      <h2 style="font:400 1.5rem Lalezar;margin:0 0 5px">أجرة المنطقة غير الموجودة بالقائمة</h2>
+      <p class="hint">هذه الأجرة تُستخدم عندما يختار الزبون «منطقة أخرى» ويكتب اسم منطقته.</p>
+      <form id="otherFeeForm" class="other-fee-form">
+        <label>الأجرة الافتراضية للمنطقة الأخرى (د.ع)
+          <input id="otherAreaFee" type="number" min="0" step="1" required placeholder="3000" readonly>
+        </label>
+        <button class="btn owner-only" id="saveOtherFeeButton" type="submit" hidden>حفظ الأجرة</button>
+      </form>
+      <div class="fee-info"><b>ملاحظة:</b> هذه الأجرة لا تستبدل أجور المناطق المسجلة أدناه.</div>
+    </div>
+
+    <div class="panel owner-only" id="addAreaPanel" hidden>
+      <h2 style="font:400 1.5rem Lalezar;margin:0 0 5px">إضافة منطقة توصيل</h2>
+      <p class="hint">أضيفي اسم المنطقة وأجرة التوصيل بالدينار.</p>
+      <form id="deliveryAreaForm" class="area-form">
+        <label>اسم المنطقة<input id="areaName" maxlength="100" required placeholder="مثلاً: اليرموك"></label>
+        <label>أجرة التوصيل (د.ع)<input id="areaFee" type="number" min="0" step="1" required placeholder="5000"></label>
+        <label>ترتيب العرض<input id="areaSort" type="number" step="1" value="0"></label>
+        <div class="actions">
+          <button class="btn" id="saveAreaButton" type="submit">إضافة المنطقة</button>
+          <button class="btn light" id="cancelAreaEdit" type="button" hidden>إلغاء التعديل</button>
+        </div>
+      </form>
+    </div>
+    <div id="deliveryAreasList" class="panel">جارٍ تحميل مناطق التوصيل...</div>
+  </section>
+
+  <section id="rewardsTab" hidden>
+    <div class="panel">
+      <div class="section-title">
+        <div>
+          <h2 style="font:400 1.6rem Lalezar;margin:0">مكافآت نقاط الولاء</h2>
+          <p class="hint">إدارة المكافآت التي يستطيع الزبائن استبدال نقاطهم بها.</p>
+        </div>
+        <button class="btn owner-only" id="addReward" hidden>+ إضافة مكافأة</button>
+      </div>
+      <div class="reward-note"><b>ملاحظة:</b> الإضافة والتعديل والحذف والتفعيل متاحة لمالك الخادم فقط.</div>
+    </div>
+    <div id="rewardsList" class="panel">جارٍ تحميل المكافآت...</div>
+  </section>
 </main>
+</div>
 
-<div class="ov" id="eo" hidden><div class="mod" role="dialog" aria-modal="true" aria-labelledby="et">
-<h2 id="et">تعديل المنتج</h2>
-<form class="fm" id="ef">
-<label>اسم المنتج<input id="en" required maxlength="80"></label>
-<div class="two"><label>الحجم أو الوحدة<small>مثال: كيلو، نصف كيلو، نفر، لفة</small><input id="es" maxlength="40"></label>
-<label>السعر (د.ع)<input id="ep" type="number" min="0" step="250" inputmode="numeric" required></label></div>
-<label>القسم<select id="ec"></select></label>
-<label>الشرح التفصيلي<small>يظهر تحت اسم المنتج في القائمة</small><textarea id="ed" rows="3" maxlength="300"></textarea></label>
-<div><b>الصورة</b><div class="imgbox"><span class="th" id="ev"></span><div><input id="ei" type="file" accept="image/*"><p class="hint">تُقصّ تلقائياً إلى مربع وتُصغَّر لتبقى خفيفة.</p><button class="b2" id="er" type="button" style="color:var(--k);margin-top:6px">حذف الصورة</button></div></div></div>
-<label style="display:flex;align-items:center;gap:8px"><input id="ea" type="checkbox" style="width:18px;height:18px"> متوفر للطلب</label>
-<div class="row2"><button class="b1" type="submit">حفظ</button><button class="b2" id="ec2" type="button" style="color:var(--k)">إلغاء</button><button class="del" id="edl" type="button">حذف المنتج</button></div>
-</form></div></div>
+<!-- نافذة المنتج -->
+<div class="modal-bg" id="productModal" hidden>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="productModalTitle">
+<h2 id="productModalTitle">إضافة منتج</h2>
+<form class="form" id="productForm">
+  <label>اسم المنتج<input id="pName" maxlength="100" required></label>
 
-<div class="ov" id="so" hidden><div class="mod" role="dialog" aria-modal="true" aria-labelledby="stt">
-<h2 id="stt">إعدادات النشر على GitHub</h2>
-<p class="hint" style="margin-bottom:12px">النشر يكتب ملف <b>menu.js</b> والصور داخل مستودعك مباشرة. أنشئ رمزاً (Fine-grained token) من GitHub لهذا المستودع فقط بصلاحية <b>Contents: Read and write</b>. لا تشاركه مع أحد.</p>
-<form class="fm" id="sf">
-<div class="two"><label>اسم الحساب (Owner)<input id="so1" dir="ltr" required></label><label>اسم المستودع (Repo)<input id="so2" dir="ltr" required></label></div>
-<div class="two"><label>الفرع (Branch)<input id="so3" dir="ltr" value="main"></label><label>مجلد الصور<input id="so4" dir="ltr" value="images"></label></div>
-<label>مسار ملف القائمة<input id="so5" dir="ltr" value="menu.js"></label>
-<label>الرمز (Token)<input id="so6" type="password" dir="ltr" autocomplete="off" placeholder="github_pat_..."></label>
-<label style="display:flex;align-items:center;gap:8px;font-weight:400"><input id="so7" type="checkbox" style="width:18px;height:18px"> تذكّر الرمز على هذا الجهاز (استخدمه فقط على جهازك الشخصي)</label>
-<div class="row2"><button class="b1" type="submit">حفظ الإعدادات</button><button class="b2" id="sc" type="button" style="color:var(--k)">إغلاق</button></div>
-</form></div></div>
-<div class="toast" id="toast" role="status"></div>
+  <div class="grid2">
+    <label>القسم<select id="pCategory" required></select></label>
+    <label>السعر الأساسي (د.ع)<input id="pPrice" type="number" min="0" step="1" required></label>
+  </div>
 
-<script src="menu.js"></script>
+  <label>الوصف<textarea id="pDescription" rows="3" maxlength="500"></textarea></label>
+
+  <div class="image-upload-box">
+    <b>صورة المنتج</b>
+    <p class="hint">اختاري صورة بصيغة JPG أو PNG أو WebP أو AVIF، وبحجم لا يتجاوز 5 ميغابايت.</p>
+    <input id="pImageFile" type="file" accept="image/jpeg,image/png,image/webp,image/avif">
+    <div class="image-preview-wrap">
+      <img id="pImagePreview" class="image-preview empty" alt="معاينة صورة المنتج">
+      <div>
+        <div id="imageUploadStatus" class="image-upload-status">لم يتم اختيار صورة جديدة.</div>
+        <div class="image-actions">
+          <button class="btn light" type="button" id="clearImageButton">إزالة الصورة المختارة</button>
+        </div>
+      </div>
+    </div>
+    <div class="upload-progress" id="uploadProgress" hidden>
+      <div class="upload-progress-bar" id="uploadProgressBar"></div>
+    </div>
+    <label>رابط الصورة الحالي أو رابط خارجي (اختياري)
+      <input id="pImage" type="url" dir="ltr" placeholder="https://...">
+    </label>
+    <p class="hint">إذا اخترتِ صورة من جهازك فسيتم رفعها إلى R2 عند حفظ المنتج، وستُستخدم صورتها الجديدة بدلاً من الرابط الموجود.</p>
+  </div>
+
+  <label>ترتيب العرض<input id="pSort" type="number" step="1" value="0"></label>
+  <label style="display:flex;align-items:center;gap:8px">
+    <input id="pAvailable" type="checkbox" checked style="width:18px;height:18px">
+    متوفر للطلب
+  </label>
+
+  <div class="section-title">
+    <b>الأحجام والأسعار</b>
+    <button class="btn light" type="button" id="addSize">+ إضافة حجم</button>
+  </div>
+  <div id="sizesEditor"></div>
+  <p class="hint" id="sizesHint"></p>
+
+  <div class="form-actions">
+    <button class="btn" id="saveProduct">حفظ المنتج</button>
+    <button class="btn light" type="button" data-close="productModal">إلغاء</button>
+    <button class="btn danger" type="button" id="deleteProduct" hidden>حذف المنتج</button>
+  </div>
+</form>
+</div>
+</div>
+
+<!-- نافذة القسم -->
+<div class="modal-bg" id="categoryModal" hidden>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="categoryModalTitle">
+<h2 id="categoryModalTitle">إضافة قسم</h2>
+<form class="form" id="categoryForm">
+  <label>اسم القسم<input id="cName" maxlength="80" required></label>
+  <label>الرمز التعبيري (اختياري)<input id="cEmoji" maxlength="12" placeholder="🍗"></label>
+  <label>ترتيب العرض<input id="cSort" type="number" value="0"></label>
+  <div class="form-actions">
+    <button class="btn">حفظ القسم</button>
+    <button class="btn light" type="button" data-close="categoryModal">إلغاء</button>
+  </div>
+</form>
+</div>
+</div>
+
+<!-- نافذة المكافأة -->
+<div class="modal-bg" id="rewardModal" hidden>
+<div class="modal" role="dialog" aria-modal="true" aria-labelledby="rewardModalTitle">
+<h2 id="rewardModalTitle">إضافة مكافأة</h2>
+<form class="form" id="rewardForm">
+  <label>اسم المكافأة<input id="rName" maxlength="100" required placeholder="اسم المكافأة"></label>
+  <label>نوع المكافأة
+    <select id="rType" required>
+      <option value="discount">خصم مالي</option>
+      <option value="free_delivery">توصيل مجاني</option>
+    </select>
+  </label>
+  <div class="reward-type-fields">
+    <div id="discountFields">
+      <label>مبلغ الخصم (د.ع)<input id="rDiscount" type="number" min="1" step="1" placeholder="أدخلي مبلغ الخصم"></label>
+    </div>
+    <p class="hint" id="freeDeliveryHint" hidden>هذه المكافأة تلغي أجرة التوصيل للطلب الذي يستوفي الشروط، ولا تنطبق على طلبات الاستلام من المطعم.</p>
+  </div>
+  <div class="grid2">
+    <label>النقاط المطلوبة<input id="rPoints" type="number" min="1" step="1" required placeholder="عدد النقاط"></label>
+    <label>الحد الأدنى للطلب (د.ع)<input id="rMinimum" type="number" min="0" step="1" required value="0"></label>
+  </div>
+  <label>ترتيب العرض<input id="rSort" type="number" step="1" value="0"></label>
+  <label style="display:flex;align-items:center;gap:8px">
+    <input id="rActive" type="checkbox" checked style="width:18px;height:18px">
+    المكافأة مفعّلة ومتاحة للزبائن
+  </label>
+  <div class="form-actions">
+    <button class="btn" id="saveReward" type="submit">حفظ المكافأة</button>
+    <button class="btn light" type="button" data-close="rewardModal">إلغاء</button>
+    <button class="btn danger" type="button" id="deleteReward" hidden>حذف المكافأة</button>
+  </div>
+</form>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase-config.js"></script>
+
 <script>
 (function(){
-var $=function(i){return document.getElementById(i)};
-function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-function fmt(x){return (+x).toLocaleString('en-US')}
-function cl(o){return JSON.parse(JSON.stringify(o))}
-var DK='tz_admin_draft',SK='tz_admin_gh',TK='tz_admin_tok';
-var orig=cl(window.MENU||{v:1,cats:[],items:[]}),data=cl(orig),S={};
-try{var dr=JSON.parse(localStorage.getItem(DK));if(dr&&dr.items&&dr.cats)data=dr}catch(e){}
-try{S=JSON.parse(localStorage.getItem(SK))||{}}catch(e){}
-function tok(){try{return localStorage.getItem(TK)||sessionStorage.getItem(TK)||''}catch(e){return ''}}
-var catOf={};function mapCats(){catOf={};data.cats.forEach(function(c){catOf[c.id]=c})}mapCats();
-var tt;function toast(m){var t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(tt);tt=setTimeout(function(){t.classList.remove('on')},2200)}
-function msg(t,k){var m=$('msg');m.textContent=t;m.className=k||''}
-function clean(i){return {id:i.id,cat:i.cat,name:i.name,size:i.size||'',desc:i.desc||'',price:+i.price,img:i.img||'',on:i.on===0?0:1}}
-function chg(){var o={},s={},ids={},n=0;orig.items.forEach(function(i){o[i.id]=JSON.stringify(clean(i))});
-  data.items.forEach(function(i){s[i.id]=1;if(i.pend||o[i.id]!==JSON.stringify(clean(i))){ids[i.id]=1;n++}});
-  orig.items.forEach(function(i){if(!s[i.id])n++});return {ids:ids,n:n}}
-function saveDraft(){try{localStorage.setItem(DK,JSON.stringify(data))}catch(e){toast('المسودة كبيرة، انشر تعديلاتك قريباً')}}
-function render(){
-  var c=chg(),q=$('q').value.trim().toLowerCase(),f=$('fc').value;
-  var rows=data.items.filter(function(i){return (!f||i.cat===f)&&(!q||(i.name+' '+(i.size||'')).toLowerCase().indexOf(q)>-1)});
-  $('list').innerHTML=rows.map(function(i){var em=(catOf[i.cat]||{}).em||'',src=i.pend||i.img;
-    return '<div class="it'+(c.ids[i.id]?' cg':'')+(i.on===0?' off':'')+'"><span class="th">'+(src?'<img class="th" src="'+esc(src)+'" alt="">':em)+'</span><div class="nm"><b>'+esc(i.name)+'</b><small>'+esc((catOf[i.cat]||{}).name||'')+(i.size?' · '+esc(i.size):'')+'</small></div><span class="pr">'+fmt(i.price)+' د.ع</span><label class="sw"><input type="checkbox" data-t="'+esc(i.id)+'"'+(i.on===0?'':' checked')+'> متوفر</label><button class="edit" type="button" data-e="'+esc(i.id)+'">تعديل</button></div>'}).join('')||'<p class="hint">لا توجد منتجات مطابقة.</p>';
-  $('st').textContent=c.n?c.n+' تعديل غير منشور':'لا توجد تعديلات';$('st').className='chip'+(c.n?' dirty':'');$('bp').disabled=!c.n;
+'use strict';
+
+/* =====================================================
+   إعدادات Cloudflare Worker
+===================================================== */
+
+const TAZIJ_IMAGE_UPLOAD_URL =
+  'https://tazij-image-upload.fatimaalkhafaji76.workers.dev';
+
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024;
+
+const ALLOWED_IMAGE_TYPES = [
+  'image/jpeg',
+  'image/png',
+  'image/webp',
+  'image/avif'
+];
+
+/* =====================================================
+   المتغيرات العامة
+===================================================== */
+
+const $ = id => document.getElementById(id);
+
+let db = null;
+let currentUser = null;
+let currentRole = null;
+
+let categories = [];
+let products = [];
+let deliveryAreas = [];
+let productSizes = [];
+let rewards = [];
+
+let sizesAvailable = false;
+let editingProductId = null;
+let editingCategoryId = null;
+let editingDeliveryAreaId = null;
+let editingRewardId = null;
+let otherAreaFee = 3000;
+
+let selectedImageFile = null;
+let imagePreviewUrl = null;
+
+/* =====================================================
+   الصلاحيات
+===================================================== */
+
+function isOwner(){
+  return currentRole === 'server_owner';
 }
-function fillCats(){var o=data.cats.map(function(c){return '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>'}).join('');$('ec').innerHTML=o;$('fc').innerHTML='<option value="">كل الأقسام</option>'+o}
-fillCats();
-$('q').addEventListener('input',render);$('fc').addEventListener('change',render);
-$('list').addEventListener('click',function(e){var b=e.target.closest('button');if(b&&b.dataset.e)openE(b.dataset.e)});
-$('list').addEventListener('change',function(e){var t=e.target.dataset.t;if(!t)return;var it=data.items.filter(function(i){return i.id===t})[0];it.on=e.target.checked?1:0;saveDraft();render()});
 
-/* ---- editor ---- */
-var ed=null,isNew=false,pend=null,rmImg=false,armT;
-function showImg(){var src=rmImg?'':(pend||ed.pend||ed.img);$('ev').innerHTML=src?'<img class="th" style="width:96px;height:96px" src="'+esc(src)+'" alt="">':((catOf[$('ec').value]||{}).em||'');$('er').hidden=!src}
-function openE(id){
-  isNew=!id;ed=id?data.items.filter(function(i){return i.id===id})[0]:{id:'p'+Date.now().toString(36),cat:$('fc').value||(data.cats[0]||{}).id,name:'',size:'',desc:'',price:0,img:'',on:1};
-  pend=null;rmImg=false;$('et').textContent=isNew?'إضافة منتج':'تعديل المنتج';
-  $('en').value=ed.name;$('es').value=ed.size||'';$('ep').value=ed.price||'';$('ec').value=ed.cat;$('ed').value=ed.desc||'';$('ea').checked=ed.on!==0;$('ei').value='';
-  $('edl').hidden=isNew;$('edl').textContent='حذف المنتج';$('edl').classList.remove('arm');showImg();$('eo').hidden=false;$('en').focus()}
-function closeE(){$('eo').hidden=true;ed=null}
-$('ba').onclick=function(){openE(null)};$('ec2').onclick=closeE;
-$('ec').addEventListener('change',showImg);
-$('er').onclick=function(){pend=null;rmImg=true;showImg()};
-$('ei').addEventListener('change',function(){var f=this.files[0];if(!f)return;var r=new FileReader();
-  r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(im.width,im.height),c=document.createElement('canvas');c.width=c.height=600;c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,600,600);pend=c.toDataURL('image/jpeg',.82);rmImg=false;showImg()};im.onerror=function(){toast('تعذّر قراءة الصورة')};im.src=r.result};r.readAsDataURL(f)});
-$('ef').addEventListener('submit',function(e){e.preventDefault();
-  var name=$('en').value.trim(),price=Math.round(+$('ep').value);
-  if(!name){$('en').focus();return}if(!(price>=0)){$('ep').focus();return}
-  ed.cat=$('ec').value;ed.name=name;ed.size=$('es').value.trim();ed.desc=$('ed').value.trim();ed.price=price;ed.on=$('ea').checked?1:0;
-  if(rmImg){ed.img='';delete ed.pend}if(pend)ed.pend=pend;
-  if(isNew)data.items.push({id:ed.id,cat:ed.cat,name:ed.name,size:ed.size,desc:ed.desc,price:ed.price,img:ed.img,on:ed.on,pend:ed.pend});
-  saveDraft();render();closeE();toast('تم الحفظ في المسودة، لا تنسَ "نشر التعديلات"')});
-$('edl').onclick=function(){if(!$('edl').classList.contains('arm')){$('edl').classList.add('arm');$('edl').textContent='اضغط مرة ثانية للتأكيد';clearTimeout(armT);armT=setTimeout(function(){$('edl').classList.remove('arm');$('edl').textContent='حذف المنتج'},4000);return}
-  data.items=data.items.filter(function(i){return i.id!==ed.id});saveDraft();render();closeE();toast('تم حذف المنتج (يُنشر عند الضغط على نشر التعديلات)')};
-document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(!$('eo').hidden)closeE();if(!$('so').hidden)$('so').hidden=true}});
-[$('eo'),$('so')].forEach(function(o){o.addEventListener('click',function(e){if(e.target===o){o.hidden=true;if(o===$('eo'))ed=null}})});
+function requireOwner(){
+  if(!isOwner()){
+    setStatus('ليس لديك صلاحية تنفيذ هذه العملية.','err');
+    return false;
+  }
+  return true;
+}
 
-/* ---- publish ---- */
-function gen(embed){return 'window.MENU={"v":1,"cats":'+JSON.stringify(data.cats)+',"items":[\n'+data.items.map(function(i){var c=clean(i);if(embed&&i.pend)c.img=i.pend;return JSON.stringify(c)}).join(',\n')+'\n]};\n'}
-function b64(s){var b=new TextEncoder().encode(s),r='';b.forEach(function(c){r+=String.fromCharCode(c)});return btoa(r)}
-$('bd').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([gen(true)],{type:'text/javascript'}));a.download='menu.js';a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},2000);msg('تم تنزيل menu.js. استبدل به الملف القديم في المستودع.','ok')};
-async function gh(m,path,body,soft){
-  var u='https://api.github.com/repos/'+S.o+'/'+S.r+'/contents/'+path.split('/').map(encodeURIComponent).join('/');
-  if(m==='GET')u+='?ref='+encodeURIComponent(S.b||'main');
-  var h={Authorization:'Bearer '+tok(),Accept:'application/vnd.github+json'};if(body)h['Content-Type']='application/json';
-  var r=await fetch(u,{method:m,headers:h,body:body?JSON.stringify(body):undefined});
-  if(soft&&r.status===404)return null;
-  if(!r.ok){var t='';try{t=(await r.json()).message}catch(e){}
-    throw new Error(r.status===401||r.status===403?'الرمز غير صحيح أو لا يملك صلاحية الكتابة على هذا المستودع.':r.status===404?'لم أجد المستودع أو الفرع، راجع الإعدادات.':'فشل الاتصال بـ GitHub ('+r.status+') '+t)}
-  return r.json()}
-$('bp').onclick=async function(){
-  if(!S.o||!S.r||!tok()){openS();return}
-  $('bp').disabled=true;msg('جارٍ النشر، لا تغلق الصفحة...');
+function applyPermissions(){
+  const owner = isOwner();
+
+  document.querySelectorAll('.owner-only').forEach(el=>{
+    el.hidden = !owner;
+  });
+
+  $('otherAreaFee').readOnly = !owner;
+
+  $('roleInfo').textContent = owner
+    ? 'الصلاحية: مالك الخادم - تحكم كامل'
+    : 'الصلاحية: مدير - مشاهدة البيانات فقط';
+}
+
+function setStatus(message,type=''){
+  const el = $('status');
+  el.textContent = message;
+  el.className = 'status '+type;
+}
+
+function esc(value){
+  return String(value??'').replace(/[&<>"']/g,c=>({
+    '&':'&amp;','<':'&lt;','>':'&gt;',
+    '"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+
+function money(value){
+  return Number(value||0).toLocaleString('en-US')+' د.ع';
+}
+
+function showLogin(message=''){
+  currentUser = null;
+  currentRole = null;
+  $('adminApp').hidden = true;
+  $('loginPage').hidden = false;
+  $('loginError').textContent = message;
+  $('loginButton').disabled = false;
+  $('loginButton').textContent = 'تسجيل الدخول';
+}
+
+function showAdmin(){
+  $('loginPage').hidden = true;
+  $('adminApp').hidden = false;
+  applyPermissions();
+}
+
+function explainError(error){
+  const m = error?.message || 'حدث خطأ غير متوقع';
+  if(m.toLowerCase().includes('failed to fetch')){
+    return 'تعذّر الاتصال. تحققي من الإنترنت وإعدادات Supabase.';
+  }
+  return m;
+}
+
+/* =====================================================
+   تسجيل الدخول والتحقق من المدير
+===================================================== */
+
+async function verifyAdmin(user){
+  if(!user){
+    showLogin();
+    return false;
+  }
+
+  const {data,error} = await db
+    .from('admin_users')
+    .select('user_id,role')
+    .eq('user_id',user.id)
+    .maybeSingle();
+
+  if(error){
+    console.error(error);
+    showLogin('تعذّر التحقق من صلاحيات المدير: '+error.message);
+    return false;
+  }
+
+  if(!data || !['admin','server_owner'].includes(data.role)){
+    await db.auth.signOut();
+    showLogin('هذا الحساب لا يملك صلاحية الدخول إلى لوحة الإدارة.');
+    return false;
+  }
+
+  currentUser = user;
+  currentRole = data.role;
+
+  showAdmin();
+  await loadAll();
+
+  return true;
+}
+
+$('loginForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+
+  $('loginButton').disabled = true;
+  $('loginButton').textContent = 'جارٍ التحقق...';
+  $('loginError').textContent = '';
+
   try{
-    var br=S.b||'main',pp=data.items.filter(function(i){return i.pend});
-    for(var k=0;k<pp.length;k++){var it=pp[k],path=(S.d||'images')+'/'+it.id+'.jpg',cur=await gh('GET',path,null,true);
-      await gh('PUT',path,{message:'تحديث صورة: '+it.name,content:it.pend.split(',')[1],branch:br,sha:cur?cur.sha:undefined});
-      it.img=path+'?v='+Date.now().toString(36);delete it.pend}
-    var mp=S.p||'menu.js',c2=await gh('GET',mp,null,true);
-    await gh('PUT',mp,{message:'تحديث القائمة من لوحة الإدارة',content:b64(gen(false)),branch:br,sha:c2?c2.sha:undefined});
-    orig=cl(data);orig.items=orig.items.map(clean);data.items=data.items.map(function(i){return clean(i)});
-    try{localStorage.removeItem(DK)}catch(e){}
-    render();msg('تم النشر بنجاح. تظهر التعديلات على الموقع بعد دقيقة تقريباً.','ok')
-  }catch(e){saveDraft();render();msg(e.message,'err')}
-};
+    const {data,error} = await db.auth.signInWithPassword({
+      email:$('loginEmail').value.trim(),
+      password:$('loginPassword').value
+    });
 
-/* ---- settings ---- */
-function openS(){$('so1').value=S.o||'';$('so2').value=S.r||'';$('so3').value=S.b||'main';$('so4').value=S.d||'images';$('so5').value=S.p||'menu.js';$('so6').value=tok();$('so7').checked=!!localStorage.getItem(TK);$('so').hidden=false;$('so1').focus()}
-$('bs').onclick=openS;$('sc').onclick=function(){$('so').hidden=true};
-$('sf').addEventListener('submit',function(e){e.preventDefault();
-  S={o:$('so1').value.trim(),r:$('so2').value.trim(),b:$('so3').value.trim()||'main',d:$('so4').value.trim()||'images',p:$('so5').value.trim()||'menu.js'};
-  try{localStorage.setItem(SK,JSON.stringify(S));localStorage.removeItem(TK);sessionStorage.removeItem(TK);
-    var t=$('so6').value.trim();if(t)(($('so7').checked)?localStorage:sessionStorage).setItem(TK,t)}catch(x){}
-  $('so').hidden=true;toast('تم حفظ الإعدادات')});
-render();
-if(chg().n)msg('عندك تعديلات محفوظة كمسودة على هذا الجهاز لم تُنشر بعد.');
+    if(error) throw error;
+    await verifyAdmin(data.user);
+  }catch(error){
+    showLogin(explainError(error));
+    $('loginPassword').value = '';
+  }
+});
+
+$('logoutButton').addEventListener('click',async()=>{
+  const {error} = await db.auth.signOut();
+
+  if(error){
+    setStatus('تعذّر تسجيل الخروج: '+error.message,'err');
+    return;
+  }
+
+  showLogin('تم تسجيل الخروج.');
+});
+
+/* =====================================================
+   رفع الصور إلى Cloudflare R2
+===================================================== */
+
+function setImageStatus(message,type=''){
+  const el = $('imageUploadStatus');
+  el.textContent = message;
+  el.className = 'image-upload-status '+type;
+}
+
+function clearImagePreview(){
+  if(imagePreviewUrl){
+    URL.revokeObjectURL(imagePreviewUrl);
+    imagePreviewUrl = null;
+  }
+
+  selectedImageFile = null;
+  $('pImageFile').value = '';
+  $('pImagePreview').src = '';
+  $('pImagePreview').classList.add('empty');
+  $('uploadProgress').hidden = true;
+  $('uploadProgressBar').style.width = '0%';
+  setImageStatus('لم يتم اختيار صورة جديدة.');
+}
+
+function showImagePreview(url){
+  if(!url){
+    $('pImagePreview').src = '';
+    $('pImagePreview').classList.add('empty');
+    return;
+  }
+
+  $('pImagePreview').src = url;
+  $('pImagePreview').classList.remove('empty');
+}
+
+$('pImageFile').addEventListener('change',()=>{
+  if(!requireOwner()){
+    $('pImageFile').value = '';
+    return;
+  }
+
+  const file = $('pImageFile').files[0];
+
+  if(!file){
+    clearImagePreview();
+    return;
+  }
+
+  if(!ALLOWED_IMAGE_TYPES.includes(file.type)){
+    clearImagePreview();
+    setImageStatus('نوع الصورة غير مدعوم. استخدمي JPG أو PNG أو WebP أو AVIF.','err');
+    return;
+  }
+
+  if(file.size<=0 || file.size>MAX_IMAGE_SIZE){
+    clearImagePreview();
+    setImageStatus('حجم الصورة يجب ألا يتجاوز 5 ميغابايت.','err');
+    return;
+  }
+
+  if(imagePreviewUrl){
+    URL.revokeObjectURL(imagePreviewUrl);
+  }
+
+  selectedImageFile = file;
+  imagePreviewUrl = URL.createObjectURL(file);
+
+  showImagePreview(imagePreviewUrl);
+  setImageStatus(
+    'تم اختيار الصورة: '+file.name+' ('+
+    (file.size/1024).toFixed(1)+' KB). ستُرفع عند حفظ المنتج.',
+    'ok'
+  );
+});
+
+$('clearImageButton').addEventListener('click',()=>{
+  if(!requireOwner()) return;
+  clearImagePreview();
+});
+
+async function uploadProductImage(file){
+  if(!requireOwner()) throw new Error('ليس لديك صلاحية رفع الصور.');
+
+  if(!file) return null;
+
+  if(!ALLOWED_IMAGE_TYPES.includes(file.type)){
+    throw new Error('نوع الصورة غير مدعوم.');
+  }
+
+  if(file.size<=0 || file.size>MAX_IMAGE_SIZE){
+    throw new Error('حجم الصورة غير صالح أو يتجاوز 5 ميغابايت.');
+  }
+
+  const {data:sessionData,error:sessionError} =
+    await db.auth.getSession();
+
+  if(sessionError) throw sessionError;
+
+  const accessToken = sessionData?.session?.access_token;
+
+  if(!accessToken){
+    throw new Error('انتهت جلسة الدخول. سجلي الدخول مرة أخرى.');
+  }
+
+  const formData = new FormData();
+  formData.append('file',file,file.name);
+
+  $('uploadProgress').hidden = false;
+  $('uploadProgressBar').style.width = '25%';
+  setImageStatus('جارٍ إرسال الصورة إلى Cloudflare R2...');
+
+  const response = await fetch(TAZIJ_IMAGE_UPLOAD_URL,{
+    method:'POST',
+    headers:{
+      'Authorization':'Bearer '+accessToken
+    },
+    body:formData
+  });
+
+  $('uploadProgressBar').style.width = '80%';
+
+  let result;
+
+  try{
+    result = await response.json();
+  }catch(_){
+    throw new Error('استجابة خادم رفع الصور غير مفهومة.');
+  }
+
+  if(!response.ok || !result.success || !result.url){
+    throw new Error(
+      result.error || 'فشل رفع الصورة. رمز الاستجابة: '+response.status
+    );
+  }
+
+  $('uploadProgressBar').style.width = '100%';
+  setImageStatus('تم رفع الصورة بنجاح إلى Cloudflare R2.','ok');
+
+  return result.url;
+}
+
+/* =====================================================
+   تحميل البيانات
+===================================================== */
+
+async function loadAll(){
+  setStatus('جارٍ تحميل الأقسام والمنتجات ومناطق التوصيل والمكافآت...');
+
+  try{
+    const [c,p,a,settings,r] = await Promise.all([
+      db.from('product_categories').select('*').order('sort_order'),
+      db.from('products').select('*').order('sort_order'),
+      db.from('delivery_areas').select('*').order('sort_order').order('name'),
+      db.from('delivery_settings')
+        .select('id,other_area_fee')
+        .eq('id','default')
+        .maybeSingle(),
+      db.from('loyalty_reward_options').select('*').order('sort_order')
+    ]);
+
+    if(c.error) throw c.error;
+    if(p.error) throw p.error;
+    if(a.error) throw a.error;
+    if(settings.error) throw settings.error;
+    if(r.error) throw r.error;
+
+    categories = c.data || [];
+    products = p.data || [];
+    deliveryAreas = a.data || [];
+    rewards = r.data || [];
+
+    if(!settings.data){
+      throw new Error('إعداد أجرة المنطقة الأخرى غير موجود.');
+    }
+
+    otherAreaFee = Number(settings.data.other_area_fee);
+
+    if(!Number.isFinite(otherAreaFee) || otherAreaFee<0){
+      throw new Error('قيمة أجرة المنطقة الأخرى غير صحيحة.');
+    }
+
+    $('otherAreaFee').value = otherAreaFee;
+
+    const test = await db.from('product_sizes')
+      .select('id,product_id,name,price,sort_order,is_available')
+      .limit(1);
+
+    sizesAvailable = !test.error;
+
+    if(sizesAvailable){
+      const all = await db.from('product_sizes')
+        .select('*').order('sort_order');
+
+      if(all.error) throw all.error;
+      productSizes = all.data || [];
+    }else{
+      productSizes = [];
+      console.warn('product_sizes table unavailable:',test.error);
+    }
+
+    renderCategories();
+    renderProducts();
+    renderDeliveryAreas();
+    renderRewards();
+
+    const roleText = isOwner()?'مالك الخادم':'مدير';
+
+    setStatus(
+      'تم تحميل البيانات بنجاح. الصلاحية الحالية: '+roleText+
+      '. عدد المنتجات: '+products.length+
+      '، الأقسام: '+categories.length+
+      '، المناطق: '+deliveryAreas.length+
+      '، المكافآت: '+rewards.length+'.',
+      'ok'
+    );
+
+  }catch(error){
+    console.error(error);
+    setStatus('فشل تحميل البيانات: '+error.message,'err');
+  }
+}
+
+function categoryName(id){
+  const c = categories.find(x=>x.id===id);
+  return c ? (c.emoji?c.emoji+' ':'')+c.name : 'قسم غير معروف';
+}
+
+function fillCategorySelects(){
+  const active = categories.filter(c=>c.is_active);
+
+  $('filterCategory').innerHTML =
+    '<option value="">كل الأقسام</option>'+
+    categories.map(c=>
+      `<option value="${esc(c.id)}">
+        ${esc(categoryName(c.id))}${c.is_active?'':' (مخفي)'}
+      </option>`
+    ).join('');
+
+  $('pCategory').innerHTML = active.map(c=>
+    `<option value="${esc(c.id)}">${esc(categoryName(c.id))}</option>`
+  ).join('');
+}
+
+/* =====================================================
+   المنتجات
+===================================================== */
+
+function renderProducts(){
+  fillCategorySelects();
+
+  const q = $('searchProducts').value.trim().toLowerCase();
+  const cat = $('filterCategory').value;
+
+  const rows = products.filter(p=>
+    (!cat || p.category_id===cat) &&
+    (!q || (p.name+' '+(p.description||'')).toLowerCase().includes(q))
+  );
+
+  $('productsList').innerHTML = rows.length
+    ? rows.map(p=>{
+        const count = productSizes.filter(s=>s.product_id===p.id).length;
+
+        return `
+          <article class="item ${p.is_available?'':'off'}">
+            <div class="item-main">
+              <b>${esc(p.name)}</b>
+              <small>
+                ${esc(categoryName(p.category_id))}
+                ${p.size?' · '+esc(p.size):''}
+                ${count?' · '+count+' أحجام':''}
+                ${p.description?' · '+esc(p.description):''}
+                · ${p.is_available?'متوفر':'غير متوفر'}
+              </small>
+            </div>
+            <span class="price">${money(p.price)}</span>
+            ${isOwner()?`
+              <div class="actions">
+                <label class="toggle">
+                  <input type="checkbox" data-available="${esc(p.id)}" ${p.is_available?'checked':''}>
+                  متوفر
+                </label>
+                <button class="smallbtn" data-edit-product="${esc(p.id)}">تعديل</button>
+              </div>
+            `:''}
+          </article>
+        `;
+      }).join('')
+    : '<p class="hint">لا توجد منتجات مطابقة.</p>';
+}
+
+$('searchProducts').addEventListener('input',renderProducts);
+$('filterCategory').addEventListener('change',renderProducts);
+
+$('productsList').addEventListener('click',e=>{
+  const b = e.target.closest('[data-edit-product]');
+  if(b && requireOwner()) openProduct(b.dataset.editProduct);
+});
+
+$('productsList').addEventListener('change',async e=>{
+  const id = e.target.dataset.available;
+  if(!id) return;
+
+  if(!requireOwner()){
+    e.target.checked = !e.target.checked;
+    return;
+  }
+
+  const {error} = await db.from('products')
+    .update({
+      is_available:e.target.checked,
+      updated_at:new Date().toISOString()
+    }).eq('id',id);
+
+  if(error){
+    setStatus('تعذّر تحديث حالة المنتج: '+error.message,'err');
+    e.target.checked = !e.target.checked;
+    return;
+  }
+
+  const p = products.find(x=>x.id===id);
+  if(p) p.is_available = e.target.checked;
+
+  renderProducts();
+  setStatus('تم تحديث حالة المنتج.','ok');
+});
+
+/* =====================================================
+   الأقسام
+===================================================== */
+
+function renderCategories(){
+  fillCategorySelects();
+
+  $('categoriesList').innerHTML = categories.length
+    ? categories.map(c=>`
+      <article class="item ${c.is_active?'':'off'}">
+        <div class="item-main">
+          <b>${esc(c.emoji||'')} ${esc(c.name)}</b>
+          <small>
+            المعرّف: ${esc(c.id)}
+            · الترتيب: ${Number(c.sort_order)||0}
+            · ${c.is_active?'ظاهر':'مخفي'}
+          </small>
+        </div>
+        ${isOwner()?`
+          <label class="toggle">
+            <input type="checkbox" data-category-active="${esc(c.id)}" ${c.is_active?'checked':''}>
+            ظاهر
+          </label>
+          <button class="smallbtn" data-edit-category="${esc(c.id)}">تعديل</button>
+        `:''}
+      </article>
+    `).join('')
+    : '<p class="hint">لا توجد أقسام.</p>';
+}
+
+$('categoriesList').addEventListener('click',e=>{
+  const b = e.target.closest('[data-edit-category]');
+  if(b && requireOwner()) openCategory(b.dataset.editCategory);
+});
+
+$('categoriesList').addEventListener('change',async e=>{
+  const id = e.target.dataset.categoryActive;
+  if(!id) return;
+
+  if(!requireOwner()){
+    e.target.checked = !e.target.checked;
+    return;
+  }
+
+  const {error} = await db.from('product_categories')
+    .update({is_active:e.target.checked}).eq('id',id);
+
+  if(error){
+    setStatus('تعذّر تحديث القسم: '+error.message,'err');
+    e.target.checked = !e.target.checked;
+    return;
+  }
+
+  const c = categories.find(x=>x.id===id);
+  if(c) c.is_active = e.target.checked;
+
+  renderCategories();
+  renderProducts();
+  setStatus('تم تحديث ظهور القسم.','ok');
+});
+
+/* =====================================================
+   التنقل بين التبويبات
+===================================================== */
+
+document.querySelectorAll('[data-tab]').forEach(b=>{
+  b.addEventListener('click',()=>{
+    document.querySelectorAll('[data-tab]').forEach(x=>
+      x.classList.toggle('active',x===b)
+    );
+
+    $('productsTab').hidden = b.dataset.tab!=='products';
+    $('categoriesTab').hidden = b.dataset.tab!=='categories';
+    $('deliveryAreasTab').hidden = b.dataset.tab!=='deliveryAreas';
+    $('rewardsTab').hidden = b.dataset.tab!=='rewards';
+  });
+});
+
+/* =====================================================
+   مناطق التوصيل
+===================================================== */
+
+function renderDeliveryAreas(){
+  $('deliveryAreasList').innerHTML = deliveryAreas.length
+    ? deliveryAreas.map(a=>`
+      <article class="item ${a.is_active?'':'off'}">
+        <div class="item-main">
+          <b>${esc(a.name)}</b>
+          <small>
+            ترتيب العرض: ${Number(a.sort_order)||0}
+            · ${a.is_active?'متاحة للزبائن':'متوقفة'}
+          </small>
+        </div>
+        <span class="price">${money(a.delivery_fee)}</span>
+        ${isOwner()?`
+          <div class="actions">
+            <label class="toggle">
+              <input type="checkbox" data-area-active="${esc(a.id)}" ${a.is_active?'checked':''}>
+              مفعّلة
+            </label>
+            <button class="smallbtn" data-edit-area="${esc(a.id)}">تعديل</button>
+            <button class="smallbtn" data-delete-area="${esc(a.id)}" style="color:var(--red)">حذف</button>
+          </div>
+        `:''}
+      </article>
+    `).join('')
+    : '<p class="hint">لا توجد مناطق توصيل حالياً.</p>';
+}
+
+$('otherFeeForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!requireOwner()) return;
+
+  const fee = Number($('otherAreaFee').value);
+
+  if(!Number.isFinite(fee)||fee<0){
+    setStatus('أدخلي أجرة صحيحة لا تقل عن صفر.','err');
+    return;
+  }
+
+  const button = $('saveOtherFeeButton');
+  button.disabled = true;
+  button.textContent = 'جارٍ الحفظ...';
+
+  try{
+    const {data,error} = await db.from('delivery_settings')
+      .update({
+        other_area_fee:fee,
+        updated_at:new Date().toISOString()
+      })
+      .eq('id','default')
+      .select('id,other_area_fee')
+      .single();
+
+    if(error) throw error;
+
+    otherAreaFee = Number(data.other_area_fee);
+    $('otherAreaFee').value = otherAreaFee;
+    setStatus('تم تحديث أجرة المنطقة الأخرى إلى '+money(otherAreaFee)+'.','ok');
+  }catch(error){
+    console.error(error);
+    setStatus('تعذّر حفظ الأجرة: '+error.message,'err');
+  }finally{
+    button.disabled = false;
+    button.textContent = 'حفظ الأجرة';
+  }
+});
+
+function resetAreaForm(){
+  editingDeliveryAreaId = null;
+  $('deliveryAreaForm').reset();
+  $('areaSort').value = deliveryAreas.length;
+  $('saveAreaButton').textContent = 'إضافة المنطقة';
+  $('cancelAreaEdit').hidden = true;
+}
+
+function editArea(id){
+  if(!requireOwner()) return;
+
+  const a = deliveryAreas.find(x=>x.id===id);
+  if(!a) return;
+
+  editingDeliveryAreaId = id;
+  $('areaName').value = a.name;
+  $('areaFee').value = a.delivery_fee;
+  $('areaSort').value = a.sort_order??0;
+  $('saveAreaButton').textContent = 'حفظ التعديلات';
+  $('cancelAreaEdit').hidden = false;
+  $('areaName').focus();
+}
+
+$('deliveryAreaForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!requireOwner()) return;
+
+  const name = $('areaName').value.trim();
+  const delivery_fee = Number($('areaFee').value);
+  const sort_order = Number($('areaSort').value)||0;
+
+  if(!name||!Number.isFinite(delivery_fee)||delivery_fee<0){
+    setStatus('أدخلي اسم المنطقة وأجرة صحيحة لا تقل عن صفر.','err');
+    return;
+  }
+
+  const payload = {
+    name,delivery_fee,sort_order,
+    updated_at:new Date().toISOString()
+  };
+
+  const wasEditing = !!editingDeliveryAreaId;
+  $('saveAreaButton').disabled = true;
+
+  try{
+    let result;
+
+    if(editingDeliveryAreaId){
+      result = await db.from('delivery_areas')
+        .update(payload).eq('id',editingDeliveryAreaId);
+    }else{
+      result = await db.from('delivery_areas')
+        .insert({...payload,is_active:true});
+    }
+
+    if(result.error) throw result.error;
+
+    resetAreaForm();
+    await loadAll();
+    setStatus(wasEditing?'تم تحديث المنطقة.':'تمت إضافة المنطقة بنجاح.','ok');
+  }catch(error){
+    console.error(error);
+    setStatus('تعذّر حفظ المنطقة: '+error.message,'err');
+  }finally{
+    $('saveAreaButton').disabled = false;
+  }
+});
+
+$('cancelAreaEdit').addEventListener('click',()=>{
+  if(requireOwner()) resetAreaForm();
+});
+
+$('deliveryAreasList').addEventListener('click',async e=>{
+  const edit = e.target.closest('[data-edit-area]');
+
+  if(edit){
+    if(requireOwner()) editArea(edit.dataset.editArea);
+    return;
+  }
+
+  const del = e.target.closest('[data-delete-area]');
+  if(!del || !requireOwner()) return;
+
+  const id = del.dataset.deleteArea;
+  const a = deliveryAreas.find(x=>x.id===id);
+
+  if(!a || !confirm('حذف منطقة «'+a.name+'»؟')) return;
+
+  const {error} = await db.from('delivery_areas')
+    .delete().eq('id',id);
+
+  if(error){
+    setStatus('تعذّر حذف المنطقة: '+error.message,'err');
+    return;
+  }
+
+  if(editingDeliveryAreaId===id) resetAreaForm();
+
+  await loadAll();
+  setStatus('تم حذف المنطقة.','ok');
+});
+
+$('deliveryAreasList').addEventListener('change',async e=>{
+  const id = e.target.dataset.areaActive;
+  if(!id) return;
+
+  if(!requireOwner()){
+    e.target.checked = !e.target.checked;
+    return;
+  }
+
+  const {error} = await db.from('delivery_areas')
+    .update({
+      is_active:e.target.checked,
+      updated_at:new Date().toISOString()
+    }).eq('id',id);
+
+  if(error){
+    setStatus('تعذّر تحديث حالة المنطقة: '+error.message,'err');
+    e.target.checked = !e.target.checked;
+    return;
+  }
+
+  const a = deliveryAreas.find(x=>x.id===id);
+  if(a) a.is_active = e.target.checked;
+
+  renderDeliveryAreas();
+  setStatus(e.target.checked?'تم تفعيل المنطقة.':'تم إيقاف المنطقة.','ok');
+});
+
+/* =====================================================
+   النوافذ
+===================================================== */
+
+function openModal(id){
+  if(!requireOwner()) return;
+  $(id).hidden = false;
+}
+
+function closeModal(id){
+  $(id).hidden = true;
+}
+
+document.querySelectorAll('[data-close]').forEach(b=>{
+  b.addEventListener('click',()=>closeModal(b.dataset.close));
+});
+
+document.querySelectorAll('.modal-bg').forEach(bg=>{
+  bg.addEventListener('click',e=>{
+    if(e.target===bg) closeModal(bg.id);
+  });
+});
+
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape'){
+    document.querySelectorAll('.modal-bg').forEach(x=>x.hidden=true);
+  }
+});
+
+/* =====================================================
+   أحجام المنتجات
+===================================================== */
+
+function addSizeRow(size={}){
+  if(!requireOwner()) return;
+
+  const row = document.createElement('div');
+  row.className = 'size-row';
+
+  row.innerHTML = `
+    <input type="text" maxlength="50" placeholder="اسم الحجم، مثلاً نصف كيلو"
+      value="${esc(size.name||'')}" aria-label="اسم الحجم">
+    <input type="number" min="0" step="1" placeholder="السعر"
+      value="${size.price??''}" aria-label="سعر الحجم">
+    <button type="button" aria-label="حذف الحجم">حذف</button>
+  `;
+
+  row.querySelector('button').addEventListener('click',()=>{
+    if(requireOwner()) row.remove();
+  });
+
+  $('sizesEditor').appendChild(row);
+}
+
+$('addSize').addEventListener('click',()=>{
+  if(!requireOwner()) return;
+
+  if(!sizesAvailable){
+    setStatus('جدول product_sizes غير موجود أو لا يمكن الوصول إليه.','err');
+    return;
+  }
+
+  addSizeRow();
+});
+
+/* =====================================================
+   فتح وإضافة وتعديل المنتجات
+===================================================== */
+
+function openProduct(id=null){
+  if(!requireOwner()) return;
+
+  editingProductId = id;
+  const p = id ? products.find(x=>x.id===id) : null;
+
+  $('productModalTitle').textContent = p?'تعديل المنتج':'إضافة منتج';
+  $('pName').value = p?.name||'';
+  $('pCategory').value = p?.category_id||categories.find(c=>c.is_active)?.id||'';
+  $('pPrice').value = p?.price??'';
+  $('pDescription').value = p?.description||'';
+  $('pImage').value = p?.image_url||'';
+  $('pSort').value = p?.sort_order??0;
+  $('pAvailable').checked = p?p.is_available:true;
+
+  clearImagePreview();
+
+  if(p?.image_url){
+    showImagePreview(p.image_url);
+    setImageStatus('الصورة الحالية للمنتج. يمكنك اختيار صورة جديدة لاستبدالها.');
+  }
+
+  $('sizesEditor').innerHTML = '';
+  $('deleteProduct').hidden = !p;
+
+  if(p && sizesAvailable){
+    productSizes.filter(s=>s.product_id===p.id)
+      .forEach(s=>addSizeRow(s));
+  }
+
+  $('sizesHint').textContent = sizesAvailable
+    ? 'أضيفي الأحجام وأسعارها. إذا لم تضيفي أي حجم، يعتمد الموقع السعر الأساسي.'
+    : 'جدول product_sizes غير متاح حالياً.';
+
+  openModal('productModal');
+}
+
+$('addProduct').addEventListener('click',()=>{
+  if(!requireOwner()) return;
+
+  if(!categories.some(c=>c.is_active)){
+    setStatus('أضيفي قسماً ظاهراً قبل إضافة منتج.','err');
+    return;
+  }
+
+  openProduct();
+});
+
+/* =====================================================
+   حفظ المنتج مع رفع الصورة
+===================================================== */
+
+$('productForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!requireOwner()) return;
+
+  const name = $('pName').value.trim();
+  const category_id = $('pCategory').value;
+  const price = Number($('pPrice').value);
+
+  if(!name||!category_id||!Number.isFinite(price)||price<0){
+    setStatus('تحققي من اسم المنتج والقسم والسعر.','err');
+    return;
+  }
+
+  const button = $('saveProduct');
+  button.disabled = true;
+  button.textContent = 'جارٍ الحفظ...';
+
+  try{
+    let imageUrl = $('pImage').value.trim();
+
+    // إذا اختير ملف جديد، ارفعيه أولاً إلى Cloudflare R2.
+    if(selectedImageFile){
+      setImageStatus('جارٍ رفع الصورة...');
+
+      imageUrl = await uploadProductImage(selectedImageFile);
+
+      if(!imageUrl){
+        throw new Error('لم يتم استلام رابط الصورة من خادم الرفع.');
+      }
+
+      $('pImage').value = imageUrl;
+    }
+
+    const payload = {
+      name,
+      category_id,
+      price,
+      description:$('pDescription').value.trim(),
+      image_url:imageUrl,
+      sort_order:Number($('pSort').value)||0,
+      is_available:$('pAvailable').checked,
+      updated_at:new Date().toISOString()
+    };
+
+    let productId = editingProductId;
+
+    if(productId){
+      const {error} = await db.from('products')
+        .update(payload).eq('id',productId);
+      if(error) throw error;
+    }else{
+      productId = makeProductId(category_id);
+      const {error} = await db.from('products')
+        .insert({id:productId,...payload});
+      if(error) throw error;
+    }
+
+    if(sizesAvailable){
+      const entered = [
+        ...$('sizesEditor').querySelectorAll('.size-row')
+      ].map(row=>({
+        name:row.children[0].value.trim(),
+        price:Number(row.children[1].value)
+      })).filter(x=>x.name);
+
+      if(entered.some(x=>!Number.isFinite(x.price)||x.price<0)){
+        throw new Error('تحققي من أسعار الأحجام.');
+      }
+
+      const {error:delError} = await db.from('product_sizes')
+        .delete().eq('product_id',productId);
+      if(delError) throw delError;
+
+      if(entered.length){
+        const rows = entered.map((s,i)=>({
+          product_id:productId,
+          name:s.name,
+          price:s.price,
+          sort_order:i,
+          is_available:true
+        }));
+
+        const {error:insError} = await db.from('product_sizes').insert(rows);
+        if(insError) throw insError;
+      }
+    }
+
+    closeModal('productModal');
+    clearImagePreview();
+    await loadAll();
+    setStatus('تم حفظ المنتج بنجاح.','ok');
+
+  }catch(error){
+    console.error(error);
+    setStatus('تعذّر حفظ المنتج: '+error.message,'err');
+    setImageStatus('تعذّر إكمال العملية: '+error.message,'err');
+  }finally{
+    button.disabled = false;
+    button.textContent = 'حفظ المنتج';
+    $('uploadProgress').hidden = true;
+  }
+});
+
+function makeProductId(cat){
+  const prefix = cat+'-';
+
+  const nums = products
+    .filter(p=>String(p.id).startsWith(prefix))
+    .map(p=>Number(String(p.id).slice(prefix.length)))
+    .filter(Number.isFinite);
+
+  return prefix+(Math.max(0,...nums)+1);
+}
+
+$('deleteProduct').addEventListener('click',async()=>{
+  if(!requireOwner()) return;
+
+  if(!editingProductId||
+    !confirm('هل أنتِ متأكدة من حذف المنتج نهائياً؟')) return;
+
+  const {error} = await db.from('products')
+    .delete().eq('id',editingProductId);
+
+  if(error){
+    setStatus('تعذّر حذف المنتج: '+error.message,'err');
+    return;
+  }
+
+  closeModal('productModal');
+  clearImagePreview();
+  await loadAll();
+  setStatus('تم حذف المنتج.','ok');
+});
+
+/* =====================================================
+   إدارة الأقسام
+===================================================== */
+
+function openCategory(id=null){
+  if(!requireOwner()) return;
+
+  editingCategoryId = id;
+  const c = id ? categories.find(x=>x.id===id) : null;
+
+  $('categoryModalTitle').textContent = c?'تعديل القسم':'إضافة قسم';
+  $('cName').value = c?.name||'';
+  $('cEmoji').value = c?.emoji||'';
+  $('cSort').value = c?.sort_order??categories.length+1;
+
+  openModal('categoryModal');
+}
+
+$('addCategory').addEventListener('click',()=>{
+  if(requireOwner()) openCategory();
+});
+
+$('categoryForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!requireOwner()) return;
+
+  const name = $('cName').value.trim();
+  const emoji = $('cEmoji').value.trim();
+  const sort_order = Number($('cSort').value)||0;
+
+  if(!name) return;
+
+  try{
+    if(editingCategoryId){
+      const {error} = await db.from('product_categories')
+        .update({name,emoji,sort_order})
+        .eq('id',editingCategoryId);
+      if(error) throw error;
+    }else{
+      const id = slug(name);
+
+      const {error} = await db.from('product_categories').insert({
+        id,name,emoji,sort_order,is_active:true
+      });
+
+      if(error) throw error;
+    }
+
+    closeModal('categoryModal');
+    await loadAll();
+    setStatus('تم حفظ القسم.','ok');
+
+  }catch(error){
+    setStatus('تعذّر حفظ القسم: '+error.message,'err');
+  }
+});
+
+function slug(s){
+  return s.toLowerCase().trim()
+    .replace(/[^\p{L}\p{N}]+/gu,'-')
+    .replace(/^-|-$/g,'')
+    || 'category-'+Date.now().toString(36);
+}
+
+/* =====================================================
+   مكافآت النقاط
+===================================================== */
+
+function rewardTypeName(type){
+  return type==='free_delivery'?'توصيل مجاني':'خصم مالي';
+}
+
+function renderRewards(){
+  if(!rewards.length){
+    $('rewardsList').innerHTML='<p class="hint">لا توجد مكافآت مسجلة حالياً.</p>';
+    return;
+  }
+
+  $('rewardsList').innerHTML = rewards.map(r=>`
+    <article class="item ${r.is_active?'':'off'}">
+      <div class="item-main">
+        <b>${esc(r.name)}</b>
+        <div class="reward-details">
+          <span>${esc(rewardTypeName(r.reward_type))}</span>
+          <span>${Number(r.points_cost).toLocaleString('en-US')} نقطة</span>
+          ${r.reward_type==='discount'
+            ? `<span>الخصم: ${money(r.discount_amount)}</span>`
+            : '<span>إلغاء أجرة التوصيل</span>'}
+          <span>الحد الأدنى: ${money(r.min_order_subtotal)}</span>
+          <span>الترتيب: ${Number(r.sort_order)||0}</span>
+        </div>
+        <small class="reward-status ${r.is_active?'':'off'}">
+          ${r.is_active?'مفعّلة':'مخفية'}
+        </small>
+      </div>
+      ${isOwner()?`
+        <div class="actions">
+          <label class="toggle">
+            <input type="checkbox" data-reward-active="${esc(r.id)}" ${r.is_active?'checked':''}>
+            مفعّلة
+          </label>
+          <button class="smallbtn" data-edit-reward="${esc(r.id)}">تعديل</button>
+          <button class="smallbtn" data-delete-reward="${esc(r.id)}" style="color:var(--red)">حذف</button>
+        </div>
+      `:''}
+    </article>
+  `).join('');
+}
+
+function updateRewardTypeFields(){
+  const type = $('rType').value;
+  const isDiscount = type==='discount';
+
+  $('discountFields').hidden = !isDiscount;
+  $('freeDeliveryHint').hidden = isDiscount;
+  $('rDiscount').required = isDiscount;
+
+  if(!isDiscount) $('rDiscount').value = '';
+}
+
+$('rType').addEventListener('change',updateRewardTypeFields);
+
+function openReward(id=null){
+  if(!requireOwner()) return;
+
+  editingRewardId = id;
+  const r = id ? rewards.find(x=>x.id===id) : null;
+
+  $('rewardModalTitle').textContent = r?'تعديل المكافأة':'إضافة مكافأة';
+  $('rName').value = r?.name||'';
+  $('rType').value = r?.reward_type||'discount';
+  $('rPoints').value = r?.points_cost??'';
+  $('rDiscount').value = r?.discount_amount??'';
+  $('rMinimum').value = r?.min_order_subtotal??0;
+  $('rSort').value = r?.sort_order??rewards.length;
+  $('rActive').checked = r?!!r.is_active:true;
+  $('deleteReward').hidden = !r;
+
+  updateRewardTypeFields();
+  openModal('rewardModal');
+}
+
+$('addReward').addEventListener('click',()=>{
+  if(requireOwner()) openReward();
+});
+
+$('rewardForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  if(!requireOwner()) return;
+
+  const name = $('rName').value.trim();
+  const reward_type = $('rType').value;
+  const points_cost = Number($('rPoints').value);
+  const min_order_subtotal = Number($('rMinimum').value);
+  const sort_order = Number($('rSort').value)||0;
+  const is_active = $('rActive').checked;
+
+  let discount_amount = 0;
+
+  if(reward_type==='discount'){
+    discount_amount = Number($('rDiscount').value);
+  }
+
+  if(!name){
+    setStatus('أدخلي اسم المكافأة.','err');
+    return;
+  }
+
+  if(!['discount','free_delivery'].includes(reward_type)){
+    setStatus('نوع المكافأة غير صحيح.','err');
+    return;
+  }
+
+  if(!Number.isInteger(points_cost)||points_cost<=0){
+    setStatus('عدد النقاط يجب أن يكون عدداً صحيحاً أكبر من صفر.','err');
+    return;
+  }
+
+  if(!Number.isFinite(min_order_subtotal)||min_order_subtotal<0){
+    setStatus('الحد الأدنى للطلب غير صحيح.','err');
+    return;
+  }
+
+  if(reward_type==='discount'&&
+    (!Number.isFinite(discount_amount)||discount_amount<=0)){
+    setStatus('أدخلي مبلغ خصم صحيحاً أكبر من صفر.','err');
+    return;
+  }
+
+  const payload = {
+    name,reward_type,points_cost,discount_amount,
+    min_order_subtotal,sort_order,is_active
+  };
+
+  const button = $('saveReward');
+  button.disabled = true;
+  button.textContent = 'جارٍ الحفظ...';
+
+  try{
+    let result;
+
+    if(editingRewardId){
+      result = await db.from('loyalty_reward_options')
+        .update(payload).eq('id',editingRewardId);
+    }else{
+      result = await db.from('loyalty_reward_options').insert(payload);
+    }
+
+    if(result.error) throw result.error;
+
+    closeModal('rewardModal');
+    await loadAll();
+
+    setStatus(
+      editingRewardId?'تم تحديث المكافأة بنجاح.':'تمت إضافة المكافأة بنجاح.',
+      'ok'
+    );
+
+  }catch(error){
+    console.error(error);
+    setStatus('تعذّر حفظ المكافأة: '+error.message,'err');
+  }finally{
+    button.disabled = false;
+    button.textContent = 'حفظ المكافأة';
+  }
+});
+
+$('rewardsList').addEventListener('click',async e=>{
+  const edit = e.target.closest('[data-edit-reward]');
+
+  if(edit){
+    if(requireOwner()) openReward(edit.dataset.editReward);
+    return;
+  }
+
+  const del = e.target.closest('[data-delete-reward]');
+  if(!del||!requireOwner()) return;
+
+  const id = del.dataset.deleteReward;
+  const reward = rewards.find(x=>x.id===id);
+
+  if(!reward||!confirm('هل تريدين حذف المكافأة «'+reward.name+'» نهائياً؟')) return;
+
+  const {error} = await db.from('loyalty_reward_options')
+    .delete().eq('id',id);
+
+  if(error){
+    setStatus(
+      'تعذّر حذف المكافأة. قد تكون مرتبطة بسجلات استبدال سابقة. يمكنك إيقافها بدلاً من حذفها. التفاصيل: '+error.message,
+      'err'
+    );
+    return;
+  }
+
+  await loadAll();
+  setStatus('تم حذف المكافأة.','ok');
+});
+
+$('rewardsList').addEventListener('change',async e=>{
+  const id = e.target.dataset.rewardActive;
+  if(!id) return;
+
+  if(!requireOwner()){
+    e.target.checked = !e.target.checked;
+    return;
+  }
+
+  const checkbox = e.target;
+  checkbox.disabled = true;
+
+  try{
+    const {error} = await db.from('loyalty_reward_options')
+      .update({is_active:checkbox.checked}).eq('id',id);
+
+    if(error) throw error;
+
+    const reward = rewards.find(x=>x.id===id);
+    if(reward) reward.is_active = checkbox.checked;
+
+    renderRewards();
+
+    setStatus(
+      checkbox.checked?'تم تفعيل المكافأة.':'تم إخفاء المكافأة عن الزبائن.',
+      'ok'
+    );
+
+  }catch(error){
+    console.error(error);
+    checkbox.checked = !checkbox.checked;
+    setStatus('تعذّر تحديث المكافأة: '+error.message,'err');
+  }finally{
+    checkbox.disabled = false;
+  }
+});
+
+$('deleteReward').addEventListener('click',async()=>{
+  if(!requireOwner()||!editingRewardId) return;
+
+  const reward = rewards.find(x=>x.id===editingRewardId);
+  if(!reward) return;
+
+  if(!confirm('هل أنتِ متأكدة من حذف المكافأة «'+reward.name+'»؟')) return;
+
+  const button = $('deleteReward');
+  button.disabled = true;
+
+  try{
+    const {error} = await db.from('loyalty_reward_options')
+      .delete().eq('id',editingRewardId);
+
+    if(error) throw error;
+
+    closeModal('rewardModal');
+    await loadAll();
+    setStatus('تم حذف المكافأة.','ok');
+
+  }catch(error){
+    console.error(error);
+    setStatus(
+      'تعذّر حذف المكافأة. إذا كانت مرتبطة باستبدالات سابقة، أوقفي تفعيلها بدلاً من حذفها. التفاصيل: '+error.message,
+      'err'
+    );
+  }finally{
+    button.disabled = false;
+  }
+});
+
+/* =====================================================
+   تشغيل لوحة الإدارة
+===================================================== */
+
+async function init(){
+  if(
+    !window.supabase||
+    !window.TAZIJ_SUPABASE_URL||
+    !window.TAZIJ_SUPABASE_KEY
+  ){
+    showLogin('إعدادات Supabase غير موجودة. تأكدي من ملف supabase-config.js.');
+    return;
+  }
+
+  db = window.supabase.createClient(
+    window.TAZIJ_SUPABASE_URL,
+    window.TAZIJ_SUPABASE_KEY
+  );
+
+  const {data,error} = await db.auth.getSession();
+
+  if(error){
+    showLogin('تعذّرت قراءة جلسة الدخول: '+error.message);
+    return;
+  }
+
+  if(data.session){
+    await verifyAdmin(data.session.user);
+  }else{
+    showLogin('');
+  }
+
+  db.auth.onAuthStateChange((event,session)=>{
+    if(event==='SIGNED_OUT'){
+      showLogin('');
+    }
+  });
+}
+
+init();
+
 })();
 </script>
+
 </body>
 </html>
