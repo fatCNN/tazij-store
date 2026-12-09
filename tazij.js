@@ -112,6 +112,50 @@
     }
   }
 
+  /* ---------- كاش البيانات (دقيقتان) ---------- */
+  // يخزّن في الذاكرة + localStorage، فإذا كان localStorage ممنوع (متصفحات داخلية/وضع خاص)
+  // يبقى الكاش شغال داخل الصفحة الحالية على الأقل.
+  var DATA_TTL = 2 * 60 * 1000;
+  var memCache = {};
+
+  function cacheGet(key) {
+    var entry = memCache[key] || loadLocal("tz_c_" + key, null);
+
+    if (entry && Number(entry.expiresAt) > Date.now() && entry.data !== undefined) {
+      memCache[key] = entry;
+      return entry.data;
+    }
+
+    return undefined;
+  }
+
+  function cacheSet(key, data, ttl) {
+    var entry = {
+      savedAt: Date.now(),
+      expiresAt: Date.now() + (ttl || DATA_TTL),
+      data: data
+    };
+
+    memCache[key] = entry;
+    storeLocal("tz_c_" + key, entry);
+  }
+
+  // مفاتيح بيانات الزبون تبدأ بـ u_ (نقاط، كوبونات، مكافآت).
+  function cacheClearUser() {
+    Object.keys(memCache).forEach(function (key) {
+      if (key.indexOf("u_") === 0) delete memCache[key];
+    });
+
+    try {
+      for (var i = localStorage.length - 1; i >= 0; i--) {
+        var name = localStorage.key(i);
+        if (name && name.indexOf("tz_c_u_") === 0) localStorage.removeItem(name);
+      }
+    } catch (error) {
+      // تجاهل أخطاء التخزين المحلي.
+    }
+  }
+
   function toast(message) {
     var element = $("toast");
     if (!element) return;
@@ -501,6 +545,7 @@
 
       currentUser = null;
       currentSession = null;
+      cacheClearUser();
 
       renderAuthState();
       drawHistory();
@@ -564,6 +609,7 @@
             });
           });
         } else {
+          cacheClearUser();
           drawHistory();
         }
       }
@@ -662,16 +708,23 @@
   async function loadLoyaltyBalance() {
     if (!currentUser) return;
 
-    var result = await client
-      .from("loyalty_transactions")
-      .select("points_change")
-      .eq("user_id", currentUser.id);
+    var balanceKey = "u_balance_" + currentUser.id;
+    var balance = cacheGet(balanceKey);
 
-    if (result.error) throw result.error;
+    if (balance === undefined) {
+      var result = await client
+        .from("loyalty_transactions")
+        .select("points_change")
+        .eq("user_id", currentUser.id);
 
-    var balance = (result.data || []).reduce(function (sum, row) {
-      return sum + Number(row.points_change || 0);
-    }, 0);
+      if (result.error) throw result.error;
+
+      balance = (result.data || []).reduce(function (sum, row) {
+        return sum + Number(row.points_change || 0);
+      }, 0);
+
+      cacheSet(balanceKey, balance);
+    }
 
     if ($("tzPointsBalance")) {
       $("tzPointsBalance").textContent = fmt(balance);
@@ -687,15 +740,22 @@
   async function loadLoyaltyRewards() {
     if (!currentUser) return;
 
-    var result = await client
-      .from("loyalty_reward_options")
-      .select("id, name, points_cost, discount_amount, min_order_subtotal")
-      .eq("is_active", true)
-      .order("sort_order", { ascending: true });
+    var rewards = cacheGet("rewards");
 
-    if (result.error) throw result.error;
+    if (rewards === undefined) {
+      var result = await client
+        .from("loyalty_reward_options")
+        .select("id, name, points_cost, discount_amount, min_order_subtotal")
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true });
 
-    renderLoyaltyRewards(result.data || []);
+      if (result.error) throw result.error;
+
+      rewards = result.data || [];
+      cacheSet("rewards", rewards);
+    }
+
+    renderLoyaltyRewards(rewards);
   }
 
   function renderLoyaltyRewards(rewards) {
@@ -732,18 +792,26 @@
   async function loadCustomerRedemptions() {
     if (!currentUser) return;
 
-    var result = await client
-      .from("loyalty_redemptions")
-      .select(
-        "id, reward_id, coupon_code, points_spent, discount_amount, min_order_subtotal, status, created_at, used_at"
-      )
-      .eq("user_id", currentUser.id)
-      .order("created_at", { ascending: false })
-      .limit(50);
+    var couponsKey = "u_coupons_" + currentUser.id;
+    var coupons = cacheGet(couponsKey);
 
-    if (result.error) throw result.error;
+    if (coupons === undefined) {
+      var result = await client
+        .from("loyalty_redemptions")
+        .select(
+          "id, reward_id, coupon_code, points_spent, discount_amount, min_order_subtotal, status, created_at, used_at"
+        )
+        .eq("user_id", currentUser.id)
+        .order("created_at", { ascending: false })
+        .limit(50);
 
-    renderCustomerRedemptions(result.data || []);
+      if (result.error) throw result.error;
+
+      coupons = result.data || [];
+      cacheSet(couponsKey, coupons);
+    }
+
+    renderCustomerRedemptions(coupons);
   }
 
   function redemptionStatusLabel(status) {
@@ -872,6 +940,8 @@
             : "لم تتم عملية استبدال النقاط."
         );
       }
+
+      cacheClearUser();
 
       await Promise.all([
         loadLoyaltyBalance(),
@@ -1124,19 +1194,17 @@
     }
   }
 
-  // كاش محلي لقائمة الطعام لمدة 60 ثانية لتقليل قراءات Supabase.
-  var MENU_CACHE_KEY = "tz_menu_cache_v1";
-  var MENU_CACHE_TTL = 60 * 1000;
+  // كاش لقائمة الطعام لمدة دقيقتين لتقليل قراءات Supabase.
+  try { localStorage.removeItem("tz_menu_cache_v1"); } catch (error) {}
 
   async function loadMenuFromSupabase() {
-    var cachedMenu = loadLocal(MENU_CACHE_KEY, null);
+    var cachedMenu = cacheGet("menu");
     var rawCategories = null;
     var rawProducts = null;
     var rawSizes = null;
 
     if (
       cachedMenu &&
-      Number(cachedMenu.expiresAt) > Date.now() &&
       Array.isArray(cachedMenu.categories) &&
       Array.isArray(cachedMenu.products) &&
       Array.isArray(cachedMenu.sizes)
@@ -1173,9 +1241,7 @@
       rawProducts = productResult.data || [];
       rawSizes = sizeResult.data || [];
 
-      storeLocal(MENU_CACHE_KEY, {
-        savedAt: Date.now(),
-        expiresAt: Date.now() + MENU_CACHE_TTL,
+      cacheSet("menu", {
         categories: rawCategories,
         products: rawProducts,
         sizes: rawSizes
@@ -1245,23 +1311,37 @@
   ===================================================== */
 
   async function loadDeliveryAreas() {
-    var areaResult = await client
-      .from("delivery_areas")
-      .select("id, name, delivery_fee, is_active, sort_order")
-      .eq("is_active", true)
-      .order("sort_order", { ascending: true });
+    var cachedAreas = cacheGet("areas");
+    var areaRows;
+    var otherFeeRow;
 
-    if (areaResult.error) throw areaResult.error;
+    if (cachedAreas) {
+      areaRows = cachedAreas.areas;
+      otherFeeRow = cachedAreas.settings;
+    } else {
+      var areaResult = await client
+        .from("delivery_areas")
+        .select("id, name, delivery_fee, is_active, sort_order")
+        .eq("is_active", true)
+        .order("sort_order", { ascending: true });
 
-    var settingsResult = await client
-      .from("delivery_settings")
-      .select("other_area_fee")
-      .eq("id", "default")
-      .maybeSingle();
+      if (areaResult.error) throw areaResult.error;
 
-    if (settingsResult.error) throw settingsResult.error;
+      var settingsResult = await client
+        .from("delivery_settings")
+        .select("other_area_fee")
+        .eq("id", "default")
+        .maybeSingle();
 
-    deliveryAreas = (areaResult.data || []).map(function (area) {
+      if (settingsResult.error) throw settingsResult.error;
+
+      areaRows = areaResult.data || [];
+      otherFeeRow = settingsResult.data || null;
+
+      cacheSet("areas", { areas: areaRows, settings: otherFeeRow });
+    }
+
+    deliveryAreas = areaRows.map(function (area) {
       return {
         id: area.id,
         name: area.name,
@@ -1270,8 +1350,8 @@
       };
     });
 
-    if (settingsResult.data) {
-      otherAreaFee = Number(settingsResult.data.other_area_fee || 0);
+    if (otherFeeRow) {
+      otherAreaFee = Number(otherFeeRow.other_area_fee || 0);
     }
 
     deliveryAreasLoaded = true;
@@ -1912,6 +1992,8 @@
     }
 
     savedOrder.items = buildWhatsAppItems(payload, savedOrder);
+
+    cacheClearUser();
 
     return savedOrder;
   }
